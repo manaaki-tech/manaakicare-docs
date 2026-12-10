@@ -1,6 +1,6 @@
 ---
 title: Registering a Police case and adding people
-description: Registering a Police case from an email, adding each person named in it, and what the search results mean
+description: Checking an address from the Police list, reading the Virtual Clients list, registering a Police case from an email, adding each person named in it, and what the search results mean
 sidebar_position: 10
 keywords:
   [
@@ -9,7 +9,11 @@ keywords:
     case, register PO case, add person, Police person number, role on this
     case, perpetrator, victim, mutual participant, placeholder, pre-consent,
     before consent, no name, duplicate, search first, whanau, whānau,
-    kaiawhina, kaiāwhina, kaimahi,
+    kaiawhina, kaiāwhina, kaimahi, check an address, address check, Police
+    list, do we know this address, look up an address, paste address, Open care
+    journey, Virtual Clients list, PO Cases tab, columns, age and gender,
+    status open, rows per page, choose service, case worker, incident type,
+    source,
   ]
 ---
 
@@ -17,9 +21,10 @@ import Callout from '@site/src/components/Callout';
 
 # Registering a Police case and adding people
 
-**By the end of this page** you will have registered a Police case from an
-email, added each person named in it, and know what to do with every kind of
-search result.
+**By the end of this page** you will have checked whether the service already
+knows an address from the Police list, registered a Police case from an email,
+added each person named in it, and know what to do with every kind of search
+result.
 
 ## What a virtual client is
 
@@ -53,34 +58,234 @@ Have the Police email open. You will copy from it:
 - For each person: their **Police person number**, **role**, and any **date of
   birth**, **gender** and **address** the email gives
 
+To find out whether the service already knows an address on the Police list,
+see [Check an address from the Police list](#check-an-address).
+
+## The Virtual Clients list and the PO Cases tab {#the-list}
+
+**By the end of this section** you will know what each column on the Virtual
+Clients page shows. You will also know how to find a person or a PO case.
+
+Click **Virtual Clients** in the left-hand menu. The page opens on the **Virtual
+Clients** tab. The **PO Cases** tab is beside it.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/09-virtual-clients-list-address-check.png"
+  alt="The Virtual Clients page. Under the title is the box Check an address from today's Police list. Below it are the Virtual Clients and PO Cases tabs, a Status filter showing Open, and a list with Address as the first column."
+  caption="The Virtual Clients page. The address box sits above the two tabs."
+/>
+
+The number in each tab name is the total across all your services. Filters do
+not change it.
+
+### The Virtual Clients tab
+
+Each row is one virtual client. Click a row to open that virtual client.
+
+The list starts on open virtual clients only. The **Status** box above the list
+shows **Open**. If you cannot see someone you expect, change **Status**. The
+person may be in a <Term path="serviceEpisode" />, or closed.
+
+| Column | What it shows |
+| --- | --- |
+| No heading | A safety alert marker, with a count. |
+| **Address** | The latest address on the person's PO cases. A long address is cut short. Hold your pointer over it to see all of it. Shows — if there is none. |
+| **Role** | The person's role on their newest PO case. Shows — if there is none. |
+| **Age / Gender** | Age and gender together. See below. |
+| **VC#** | The virtual client number, shortened. Hold your pointer over it to see the full number. Click it to open the virtual client. |
+| **Service** | The service. This column is only there if you work in more than one service that uses virtual clients. |
+| **Last Reported** | The date of the most recent report on this person. Shows — if there is none. |
+| **<Term path="caseWorker" />** | Up to two names, then a note such as "+1 more". Shows "None" if nobody is assigned. |
+
+**Age / Gender** shows the age, then one letter for gender, with no space. For
+example, **31F** is a 31-year-old female, and **31M** is a 31-year-old male.
+
+- Under a year old, it shows months, for example **5mo F**.
+- Under two months old, it shows days, for example **45d F**.
+- If the gender is not male or female, or is not known, you see the age only,
+  for example **31**.
+- If neither is known, you see —.
+- Hold your pointer over it to see the words, for example "31 years, Female".
+
+To search, type in the box that says "VC, PO or person number". You can use a VC
+number, a PO number or a Police person number.
+
+Only **VC#** and **Last Reported** can be sorted. Small arrows beside those two
+headings show this.
+
+The list shows 30 rows a page. **Rows per page** at the bottom lets you choose 10,
+20, 30, 40 or 50. Beside it you see, for example, "Showing 1–5 of 5".
+
+If nothing is shown, you see one of these:
+
+- "No virtual clients match your filters"
+- "No virtual clients yet. Register a PO case to create one."
+
+### The PO Cases tab
+
+Click **PO Cases**. This tab lists the PO cases from all your services together.
+You do not choose a service first.
+
+{/* SCREENSHOT: the PO Cases tab on sandbox with neutral test data, no real names. Show the tab selected, the search box, Register PO Case button and the columns PO#, Incident Type, People, Incident Date and Reported. */}
+
+| Column | What it shows |
+| --- | --- |
+| No heading | A safety alert marker, with a count. |
+| **PO#** | The PO number. |
+| **Service** | The service. This column is only there if you work in more than one service that uses virtual clients. |
+| **Incident Type** | The incident type. Shows "Not specified" if none was chosen. |
+| **People** | How many people are on the case. |
+| **Incident Date** | The incident date. Shows — if there is none. |
+| **Reported** | The date the case was reported. Shows — if there is none. |
+
+The newest report comes first. Click a row to open that PO case.
+
+To search, type in the box that says "Search by PO# or details...".
+
+This tab shows 30 PO cases a page. If there is more than one page, you see "Page
+1 of 2" at the bottom, with the total in brackets. **Previous** and **Next**
+buttons appear beside it.
+
+If nothing is shown, you see one of these:
+
+- "No PO cases match your search"
+- "No PO cases yet. Register one to get started."
+
+## Check an address from the Police list {#check-an-address}
+
+**By the end of this section** you will know whether any virtual client in your
+services is already recorded at an address. If there is one, you will see who
+they are and what state their case is in.
+
+This is a look-up only. Nothing is created or changed when you check an address.
+
+### Check one address
+
+1. Click **Virtual Clients** in the left-hand menu.
+2. Click the box headed **Check an address from today's Police list**. It sits
+   under the page title and shows "123 Example St" in grey.
+3. Type or paste one address.
+
+There is no button to press. The check starts a moment after you stop typing.
+You can only check one address at a time.
+
+While you type, you may see "Keep typing the address…". Then you see "Checking"
+followed by the address you typed. When the answer arrives, it takes the place
+of the tabs and the list.
+
+To go back to the list, click **Clear**. It appears once you have typed
+something. Pressing the Esc key also clears the box.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/10-address-check-results.png"
+  alt="The Virtual Clients page after typing ABC in the address box. A banner reads Yes, we know this address, 3 people at ABC, on 2 PO cases. Below it are two full cards and the top of a third. Each full card shows a role, a VC number, birth date, gender, address, PO case and an Open case tag."
+  caption="The answer replaces the list. There is one card for each person found at the address."
+/>
+
+### What happens when you paste an address
+
+You can paste an address straight from the Police email. Before it searches, the
+page tidies what you pasted:
+
+- Anything in brackets is left out.
+- Commas and semicolons are treated as spaces.
+- "New Zealand", "NZ" and "Aotearoa" are left out.
+- A word that appears twice is used once. "Wellington, Wellington" becomes
+  "Wellington".
+
+If the tidied address is different from what you typed, a note says "Searched
+for:" and shows the words it used.
+
+Short forms are not swapped for full words. "Rd" will not match "Road". Type the
+number and street name, like "12 Marie Avenue". After tidying, it needs at least
+2 characters to search.
+
+### Read the answer
+
+**If you see "Yes, we know this address"**, a virtual client in your services is
+recorded at that address. A line under it says how many people are there, for
+example "3 people at ABC · on 2 PO cases". When everyone is on the same case, it
+gives the PO number instead, for example "both on PO case PO123456".
+
+Under the banner is one card for each person. A card shows:
+
+- A role tag, for example **Perpetrator** or **Victim**, then the VC number. Click
+  the VC number to open that virtual client.
+- A status tag on the right: **Open case**, **Closed**, or a tag saying the
+  person is in a <Term path="serviceEpisode" />.
+- The date of birth, for example "Born 12 Dec 2009", or "Date of birth unknown".
+  The gender follows, or "Gender unknown". The service name can follow too.
+- The address, with the words you typed in bold. If there is none, you see "No
+  address given".
+- Under each address, a line for each PO case: "PO case" and its number, then
+  "reported" and a date. If the case is in a different state from the person, the
+  state is added.
+- "Also on PO case" and the numbers, if the person is on other cases that are
+  not at this address.
+- "Consented on" and a date, "now a client", if the person has agreed to work
+  with the service.
+- The <Term path="caseWorker" /> names on the right. If nobody is assigned, the
+  card says that no <Term path="caseWorker" /> is assigned.
+- An **Open care journey** link. This only appears if the person has agreed to
+  work with the service and has a <Term path="serviceEpisode" />. Click it to
+  open that <Term path="serviceEpisode" />.
+
+If there are many people, you see "Showing the first" and a number, then "of"
+and the total. Add more words to the address to narrow it down.
+
+**If you see "No, we don't know" and your address**, no virtual client in your
+services has it. The address you typed appears after it, in quote marks. Under
+that, the message reads: "No virtual client in your services has this address.
+Try fewer words, like just the number and street."
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/11-address-check-no-match.png"
+  alt="The Virtual Clients page with the word example typed in the address box and a Clear button beside it. Below the box, a dashed panel reads No, we don't know example. Under that it says No virtual client in your services has this address. Try fewer words, like just the number and street."
+  caption="The answer when no virtual client has the address. Here the address typed was just the word example."
+/>
+
+{/* SCREENSHOT: one person card for a person who has agreed to work with the service, showing the Open care journey link, on sandbox with neutral test data. No real names. */}
+
+<Callout color="amber" title="A No covers virtual clients only">
+The check looks at virtual clients only, in the services you work in. A **No**
+means none of those has the address. It also finds people whose virtual client is
+closed, and people who have since agreed to work with the service.
+</Callout>
+
+**If you see "Couldn't check this address"**, the message says "Something went
+wrong. Check your connection and try again." Click **Try again**.
+
 ## Register a PO case
 
 1. Click **Virtual Clients** in the left-hand menu.
 2. Click **Register PO Case** at the top of the screen.
 
 <Screen
-  src="/img/manual/virtual-clients/register-and-add-people/01-virtual-clients-list.png"
-  alt="The Virtual Clients list with the left-hand menu item and the Register PO Case button marked."
-  caption="Start from the left menu, then press Register PO Case."
+  src="/img/manual/virtual-clients/register-and-add-people/09-virtual-clients-list-address-check.png"
+  alt="The Virtual Clients page with the Virtual Clients item in the left-hand menu and the Register PO Case button at the top right."
+  caption="Start from the left menu, then press Register PO Case at the top right."
 />
 
-The page is called **Register PO case**. It says: "Copy the details from the
-Police email, then add each person named in it."
-
-If you are staff on more than one service that uses this feature, a **Service**
-list appears first. Choose the service this case belongs to.
+A new page opens. It is a full page, not a pop-up window. It is called
+**Register PO case**. It says: "Copy the details from the Police email, then add
+each person named in it."
 
 ### Case details
 
-3. In **PO number**, type the number from the email, for example PO123456.
-4. Check **Source**. It starts on the Police source. If you choose **Other**, a
+3. If you see a **Service** question, click the service this case belongs to.
+4. Check the **<Term path="caseWorker" /> (optional)** list. It starts with your
+   own name.
+5. In **PO number**, type the number from the email, for example PO123456.
+6. Check **Source**. It starts on the Police source. If you choose **Other**, a
    box asks you to name the source.
-5. In **Date received**, check the date. It starts on today. Change it if the
+7. In **Date received**, check the date. It starts on today. Change it if the
    email arrived earlier.
-6. If the email gives it, fill in **Incident date**. This is optional.
-7. If you know it, choose an **Incident type**. This is optional. If you choose
+8. If the email gives it, fill in **Incident date**. This is optional.
+9. If you know it, choose an **Incident type**. This is optional. If you choose
    **Other**, a box asks you to describe it.
-8. Click **Done** to close the section.
+10. Click **Done** to close the section.
+
+{/* SCREENSHOT: the Case details section of the Register PO case page on sandbox, for a user in more than one service, with a service chosen. Show the Service choice, the case worker list filled with the user's own name, PO number, Source, dates and Incident type. Neutral test data, no real names. The existing 02 picture has no case worker list. */}
 
 <Screen
   src="/img/manual/virtual-clients/register-and-add-people/02-register-case-details.png"
@@ -88,8 +293,35 @@ list appears first. Choose the service this case belongs to.
   caption="The fields marked with a star are required. Incident date and Incident type are optional."
 />
 
+On your screen, the <Term path="caseWorker" /> list sits between **Service** and
+**PO number**. The picture above does not show it.
+
+**Service.** You only see this question if you work in more than one service
+that uses virtual clients. Nothing is chosen to start, and it says "Choose one".
+**Done** stays greyed out until you choose a service. If you work in only one,
+its name shows as plain text and there is nothing to choose. Once you have added
+people to the case, you cannot change the service. The page says: "Remove the
+people on this case to change the service".
+
+**<Term path="caseWorker" />.** This list appears once a service is chosen. It
+is optional. It lists **No <Term path="caseWorker" />** and then the staff on
+that service. It starts with your own name if you are on that service's staff.
+If you are not, it starts on **No <Term path="caseWorker" />**. If you change the
+service, it goes back to this start. The page says: "Assigned to new virtual
+clients on this case. Existing ones keep theirs."
+
+**Incident type.** The box says "Search incident types…" until you choose. Type
+to narrow the list. Your pick shows as a small tag. Click the **x** on the tag to
+remove it.
+
+**Source and Incident type** now list every option. Before, new ones were
+sometimes missing. If one you expect is still missing, ask your administrator.
+
 **Done** does not save anything. It folds the section into a short summary. Use
-**Edit** on that summary to open it again.
+**Edit** on that summary to open it again. It stays greyed out until you have
+typed a PO number and chosen a service. Under it, a hint tells you what is
+missing. It says "Enter a PO number to finish this section." or "Choose a
+service to finish this section."
 
 The PO number must be new for your service. The check ignores capital letters,
 so po123456 and PO123456 count as the same number.
@@ -104,9 +336,9 @@ page. The checklist on the right calls the people step optional.
 
 ### Register the case
 
-9. Look at the checklist on the right. It is headed **Before you register**, and
-   changes to **Ready to register** when you can go ahead.
-10. Click **Register case**.
+11. Look at the checklist on the right. It is headed **Before you register**, and
+    changes to **Ready to register** when you can go ahead.
+12. Click **Register case**.
 
 <Screen
   src="/img/manual/virtual-clients/register-and-add-people/03-ready-to-register.png"
@@ -126,6 +358,10 @@ case registered** and the case page opens.
 If one person could not be saved, you see "PO case registered, but" and that
 person's Police number, "was not added. Add them from the case page." The case
 itself is saved. Add that person again as described below.
+
+If you left the <Term path="caseWorker" /> list on none, the message starts "PO
+case registered, but no". It ends "Assign one from the virtual client page." The
+case itself is saved.
 
 ### If the screen shows an error
 
@@ -318,13 +554,31 @@ involvement, see
   use this feature. Ask your administrator if you think it should.
 - **You are sent to an access-denied page.** You are not staff on a service that
   uses this feature. Ask your administrator.
-- **There is no Service list.** That is normal if you work on only one service
-  that uses this feature.
+- **You are not asked to choose a service.** That is normal if you work in only
+  one service that uses this feature. Its name shows as plain text.
+- **There is no <Term path="caseWorker" /> list.** It only appears once a service
+  is chosen. Choose the service first.
+- **The <Term path="caseWorker" /> list starts on No <Term path="caseWorker" />,
+  not on your name.** You are probably not on the staff of the service you
+  chose. This is only a start. You can choose someone, or leave it.
+- **There is no Service column in a list.** That is normal if you work in only
+  one service that uses this feature.
+- **You see "Your services do not use virtual clients."** None of your services
+  uses this feature. Ask your administrator if you think one should.
+- **The Virtual Clients list does not show a person you expect.** The list starts
+  on open virtual clients only. Change **Status** to see the others.
+- **The address check says "No, we don't know" but you expect a match.** It looks
+  at virtual clients only, in your services. Try fewer words, like just the
+  number and street. "Rd" will not match "Road".
+- **A card has no Open care journey link.** The link only appears for a person
+  who has agreed to work with the service and has a <Term path="serviceEpisode" />.
+- **An incident type or source you expect is not listed.** Every option should
+  now show. Ask your administrator whether it has been added.
 - **You see "A PO case with this number already exists".** Another case in your
   service already uses that PO number. Search the **PO Cases** tab to find it.
 - **The person you expect is not in the search results.** The search only shows
   virtual clients on your own services. It also hides people who have agreed to
-  work with the service, unless their care journey is running or has closed.
+  work with the service, unless their <Term path="serviceEpisode" /> is running or has closed.
   Try the last digits of the number, or a date of birth.
 - **Something else looks different.** Tell your administrator what you see. Do
   not guess which button to press.

@@ -11,7 +11,6 @@ keywords:
 ---
 
 import Callout from '@site/src/components/Callout';
-import Screen from '@site/src/components/Screen';
 import PictureWords from '@site/src/components/PictureWords';
 
 # Finishing up
@@ -24,7 +23,7 @@ with the right reason and date recorded.
 ## Before you close anything
 
 Closing is not the same as pausing. If you expect to pick the work back up —
-they are in hospital, away, or out of contact for now — use **Put on Hold**
+they are in hospital, away, or out of contact for now — use **Put on hold**
 instead.
 
 Close only when the work has genuinely ended.
@@ -43,40 +42,37 @@ where you work before closing something for the first time.
 
 ## Starting the closure
 
-Open the person, find the <Term path="serviceEpisode" /> card, and open its
-actions menu.
+Open the person. On the Overview tab, choose **Record actions**, at the top
+right of the page.
 
-<Screen
-  src="/img/manual/journey/04-actions-menu.png"
-  alt="The actions menu open, showing Put on Hold and Exit options"
-  caption="Two options, and they are not alike. Putting the work on hold is easy to undo. Ending it is not."
-  narrow
-/>
+{/* SCREENSHOT: the Record actions menu open on a care journey's Overview tab, showing "Put on hold" and "Exit care journey…". Replaces journey/04-actions-menu.png, which shows the old Actions button on the care journey card. */}
 
-Choose **Exit <Term path="serviceEpisode" />**. It is the one that is not
-**Put on Hold**.
+The menu has two choices, and they are not alike. Putting the work on hold is
+easy to undo. Ending it is not.
+
+Choose **Exit <Term path="serviceEpisode" />…**. It is the one that is not
+**Put on hold**. A window opens with the closure form.
 
 ## The closure form
 
 <Callout color="teal" title="You may be asking, not closing">
 On some services, ending the work sends a request to a manager instead of
 closing it straight away. If that applies to you, this form is headed **Request
-<Term path="serviceEpisode" /> Exit**, it asks you to pick an approver, and the
-button reads **Submit for Approval**. Everything else on this page still
-applies. If you can close directly, you choose **Complete now** or **Send for
-approval** at the top of the form. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
+<Term path="serviceEpisode" /> exit**, it asks **Who should approve?**, and the
+button reads **Request approval**. Everything else on this page still
+applies. If you can close directly, the first question is **Complete now, or
+ask for approval?** and you choose **Complete now** or **Send for approval**. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
 </Callout>
 
-<Screen
-  src="/img/manual/closure/01-close-the-journey.png"
-  alt="The closure dialog, with a reason, an end date, a required exit summary, two checkboxes, and a list of outstanding requirements"
-  caption="A few things to get right: why it ended, a summary of it, when it ended, and what to do about anything still outstanding."
-  narrow
-/>
+{/* SCREENSHOT: the "Exit care journey" dialog in its two-column layout. Left: the numbered questions (why and when, summary, which apply). Right: "Before this care journey can close", "Close without these", "What happens next" and the buttons. Replaces closure/01-close-the-journey.png, which shows the old single-column dialog. */}
 
-The **Closure Reason**, **End Date**, and **Exit Summary** are all required —
-the button at the bottom stays greyed out until you have filled them in, and it
-tells you which one is missing.
+The form has two columns. The questions are on the left. On the right are the
+list of things to finish first, a **What happens next** list, and the buttons.
+The **What happens next** list tells you what will happen when you press the
+button.
+
+The reason, the end date and the summary are all required. If you press the
+button with one missing, a message appears under that question.
 
 <Callout color="terracotta" title="You cannot undo this">
 Once the work is closed, its status is final. There is no button anywhere in
@@ -88,7 +84,8 @@ reason and the date before you click.
 
 ### Why it ended
 
-Pick the reason that is actually true.
+Pick the reason that is actually true, from the box that reads **Select a
+closure reason**.
 
 Only **Service completed** records the work as genuinely finished. Every other
 reason — moved out of area, left without notice, consent withdrawn, and the
@@ -102,25 +99,27 @@ explanation of what that reason is for — useful when two of them sound similar
 
 ### Exit summary
 
-Right below the closure reason, write a short summary of how the work ended. The
-form won't let you submit until you've written at least 10 characters, and a
-counter under the box shows how you're doing. This replaces the old Exit Summary
+Under the reason, answer **Summarise the <Term path="serviceEpisode" />** with a
+short summary of how the work ended. You can't send until you've written at
+least 10 characters. A line under the box says how many more you need. This replaces the old Exit Summary
 Document upload; you no longer attach a separate file for it.
 
 ### When it ended
 
-Put the real end date. If your last contact was three weeks ago, use that date.
+Put the real end date in the date box beside the reason. If your last contact was three weeks ago, use that date.
 
 It cannot be in the future.
 
 ### Anything still outstanding
 
-If required paperwork is missing, the dialog says so in red and names each item —
-*"2 requirements must be completed before closure"*, then the list: closure
-checklist, evaluation form.
+If required paperwork is missing, the panel on the right lists each item under
+**Before this <Term path="serviceEpisode" /> can close** — for example the closure
+checklist or the evaluation form. If you press the button anyway, a red message
+tells you, for example *"Complete 2 items, or turn on Close without them."*
 
-Going ahead anyway means turning on **Override** and **writing a justification**
-before the closure button becomes available.
+Going ahead anyway means switching on **Close without these** and **writing a
+justification** under **Why close without them?** It needs at least 20
+characters.
 
 <Callout color="amber" title="The justification is not a formality">
 Sometimes closing with paperwork missing is the right call — a whānau who has
@@ -138,9 +137,10 @@ piece of work. If the person has **other open
 <Term path="serviceEpisode" plural /> under the same
 <Term path="referral" />, those are closed too.**
 
-The dialog will ask you for a reason and a confirmation that the person
-actually requested it. Both are required, and the button changes to **Complete
-& Withdraw Consent** so you know it is happening.
+The dialog will ask for a **Reason for withdrawal** and a checkbox that reads
+**I confirm the client has requested consent withdrawal**. Both are required. If
+you are closing directly, the button changes to **Complete and withdraw
+consent** so you know it is happening.
 
 If you did not intend to end their other services, stop and choose a different
 reason.
@@ -148,7 +148,7 @@ reason.
 
 ### Follow-up
 
-If you tick **Follow-up required**, you must give a follow-up date. It can be
+If you choose **Follow-up required**, under **Which apply?**, you must give a follow-up date. It can be
 up to six months out.
 
 ## What closing does
@@ -166,10 +166,12 @@ just cannot change it.
 
 ## If it does not look like this
 
-- **There is no exit option** — either the work has already been closed, or you
-  have an exit request waiting on a manager. The option disappears in both
-  cases. Check the status on the <Term path="serviceEpisode" /> card: **Awaiting
-  Exit Review** means it's with your approver.
+- **There is no exit option** — look at **Record actions**.
+  - If the **Record actions** button is missing, the <Term path="serviceEpisode" />
+    is not active or on hold. For example, it has been closed or has not started yet.
+  - If **Record actions** is there but has no **Exit** item, you have an exit request
+    waiting on a manager. Check the status on the <Term path="serviceEpisode" /> card:
+    **Awaiting Exit Review** means it's with your approver.
 - **It will not accept an end date before the start date** — that is
   deliberate. The start date can't be changed in the app, so if it is wrong,
   tell your supervisor.

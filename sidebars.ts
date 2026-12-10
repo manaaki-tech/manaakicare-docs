@@ -234,6 +234,7 @@ const sidebars: SidebarsConfig = {
       // Newest first. This array is explicit, so order here is what renders —
       // the sidebar_position in each page's frontmatter does not affect it.
       items: [
+        'releases/2026-12-09-december-release',
         'releases/2026-11-09-virtual-clients',
         'releases/2026-11-09-cultural-identity-per-person',
         'releases/2026-11-09-funder-reporting',

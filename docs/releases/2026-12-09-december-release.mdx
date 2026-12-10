@@ -1,0 +1,123 @@
+---
+title: December release — bulk assign, a clearer Virtual Clients page and closing a virtual client
+sidebar_label: December release
+description: Assign staff to many care journeys at once, check an address from the Police list, and close a virtual client from the new Record actions button.
+sidebar_position: 0
+helpId: release-2026-12-09-december-release
+keywords: [bulk assign, assign kaimahi, tick boxes, address check, Police list, virtual clients, PO cases, register PO case, record actions, close virtual client, closure review, approve closure, reject, pending exit approvals, referral form, virtual client optional, sign in, loading, care journey, kaimahi, kaiawhina, kaiāwhina]
+---
+
+import Callout from '@site/src/components/Callout';
+
+# December release
+
+*Release date to be confirmed*
+
+This page lists what changed and where to read the full steps. The steps
+themselves now live in the how-to pages, so there is one place to keep up to
+date.
+
+<Callout color="amber" title="If you do not see these changes yet">
+New features reach each system on its own day. If a button on this page is not
+on your screen, your system has probably not been updated yet. Ask your
+administrator when it is due.
+</Callout>
+
+## What is new at a glance
+
+| What changed | Who sees it | Full steps |
+|--------------|-------------|------------|
+| Give staff to many <Term path="serviceEpisode" plural /> at once | People who are a manager on a service, and system administrators | [Assign kaimahi to many <Term path="serviceEpisode" plural /> at once](/manual/supervisor/moving-work-between-staff#bulk-assign) |
+| Check an address from today's Police list | Services that use virtual clients | [Check an address from the Police list](/manual/case-worker/virtual-clients-register-and-add-people#check-an-address) |
+| A clearer **Virtual Clients** page, a **PO Cases** tab, and a simpler **Register PO case** | Services that use virtual clients | [The Virtual Clients list and the PO Cases tab](/manual/case-worker/virtual-clients-register-and-add-people#the-list) |
+| A new **Record actions** button, and **Close virtual client…** | Services that use virtual clients | [Closing a virtual client](/manual/case-worker/virtual-clients-closing-and-fixing#close-virtual-client) |
+| A new layout for reviewing a closure request | People who approve closures | [Review a closure request](/manual/supervisor/virtual-clients-closures-and-consent#review-a-closure) |
+
+## Assign staff to many <Term path="serviceEpisode" plural /> at once
+
+If you are a manager on a service, or a system administrator, the **In-progress Journeys** list now has
+tick boxes. If your organisation uses its own word, the list has that name. Tick the <Term path="serviceEpisode" plural /> you want, choose
+**Assign kaimahi**, and either give them all the same kaimahi or choose a
+kaimahi for each one. You see what will happen to each row before you save.
+
+Not everyone sees the tick boxes. They depend on being a manager on a
+service, not on your role name. If you expected them and have none, ask your
+administrator.
+
+[Read the steps](/manual/supervisor/moving-work-between-staff#bulk-assign)
+
+## Check an address from the Police list
+
+The **Virtual Clients** page has a new box: **Check an address from today's
+Police list**. Type or paste an address. The answer is either **Yes, we know
+this address**, with a card for each person we know there, or a **No** message.
+It only looks things up. Nothing is created or changed.
+
+[Read the steps](/manual/case-worker/virtual-clients-register-and-add-people#check-an-address)
+
+## A clearer Virtual Clients page
+
+- The address comes first in the list, and age and gender sit together, for
+  example **31F**.
+- The list starts on **Open**, so you see open virtual clients first.
+- The **PO Cases** tab shows PO cases from all your services together.
+- **Register PO case** asks you to choose a service first if you work in more
+  than one. The <Term path="caseWorker" /> field is optional and starts with your own name if you work
+  on that service.
+- The incident type and source lists now show every option.
+
+[Read the steps](/manual/case-worker/virtual-clients-register-and-add-people#the-list)
+
+## Closing a virtual client
+
+- A new **Record actions** button sits on the virtual client page. On a
+  <Term path="serviceEpisode" />'s Overview it replaces the **Actions** menu.
+- **Close virtual client…** closes every PO case you can close, in one step.
+  You give one date, one reason and, if you need approval, one approver.
+- The dialog shows which PO cases stay open, who else is on each one, and what
+  happens next, before you send anything.
+- Hover over the **i** beside a closure reason to see what it means.
+
+[Read the steps](/manual/case-worker/virtual-clients-closing-and-fixing#close-virtual-client)
+
+## Reviewing a closure request
+
+- The review screen shows the request, the person being closed, and a list of
+  what closes and what stays open if you approve.
+- You choose **Approve closure** or **Reject**. If you reject, you write why.
+- On your dashboard, **Pending exit approvals** shows one row for each PO case,
+  so you review everyone on it together.
+
+[Read the steps](/manual/supervisor/virtual-clients-closures-and-consent#review-a-closure)
+
+## Smaller changes
+
+- **The <Term path="referral" /> form.** The **Virtual Client (Optional)** card no longer shows
+  on a new <Term path="referral" /> in services that don't link virtual clients
+  to referrals. If a virtual client is already linked to the referral, the card
+  still shows. When whānau agree to work with you, the Police details should
+  not follow them into their new <Term path="referral" />. A later version will
+  add a proper way to go from a PO case to a consented
+  <Term path="referral" />.
+- **Signing in.** You should no longer be left waiting on an endless loading
+  screen after opening the app. If signing in fails, a short red message appears under
+  **Sign In with Microsoft** telling you what to do next, for example "Your
+  session has ended. Please sign in again."
+
+## Where this differs from older release notes
+
+- [Manager approval for exits](/releases/2026-09-12-exit-approval): you now
+  start an exit from **Record actions**, not the **Actions** menu. The approval
+  rules there still hold.
+- [Virtual clients for Police referrals](/releases/2026-11-09-virtual-clients):
+  closing now starts from **Record actions**, and the <Term path="referral" /> form card has
+  changed as above.
+
+## If your screen does not match this page
+
+- **No tick boxes on the list.** You are probably not a manager on a service,
+  or your system has not been updated yet. Ask your administrator.
+- **No address box or Record actions button.** Your service may not use virtual
+  clients, or your system has not been updated yet. Ask your administrator.
+- **Words look different.** Your organisation may use its own words for care
+  journey, case worker and referral. The steps are the same.

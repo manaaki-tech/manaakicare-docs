@@ -3,7 +3,7 @@ title: Intake Officer Dashboard
 description: Complete guide to the Intake Officer Dashboard in Manaaki Central
 sidebar_position: 1
 helpId: dashboard-intake-officer
-keywords: [dashboard, intake officer, referrals, intake processing, service dispatch, entry, new entry, entry processing, entry details, awaiting service, high priority, with kaiawhina, kaiāwhina, ready to send, activities needing follow-up, follow-up, virtual client follow-ups, pending closure requests, 0 entries]
+keywords: [dashboard, intake officer, referrals, intake processing, service dispatch, entry, new entry, entry processing, entry details, awaiting service, high priority, with kaiawhina, kaiāwhina, ready to send, activities needing follow-up, follow-up, virtual client follow-ups, pending closure requests, pending exit approvals, 0 entries]
 ---
 
 import Callout from '@site/src/components/Callout';
@@ -331,9 +331,9 @@ You see this card only if you are assigned to a service that uses virtual client
 
 Each row has **Resolve** and **Cancel** buttons. Both ask for a **Closing note**. A closed row stays on screen showing **Resolved** or **Cancelled** until you change page. When nothing is pending, the card shows **Virtual client follow-ups (0 entries)**. See [Virtual clients](/releases/2026-11-09-virtual-clients).
 
-### Pending Closure Requests
+### Pending exit approvals
 
-You see this card only if you can approve closure requests. Its columns are **PO Case**, **Virtual Client**, **Requested By**, **Reason**, **End Date** and **Status**. Rows you can approve have a **Review** button.
+Earlier versions called this card **Pending Closure Requests**. You see it only if you can approve closure requests. It lists requests to close a virtual client, one row for each PO case you can approve. Its columns are **Client / Virtual client**, **For**, **Requested by**, **Reason**, **End date** and **Requested**, then a **Review** button. A request you cannot approve is a row of its own, with no **Review** button. When nothing is waiting, the card shows **Pending exit approvals (0 entries)**.
 
 ---
 

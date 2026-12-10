@@ -1,10 +1,10 @@
 ---
 title: Smaller changes since September
 sidebar_label: Smaller changes
-description: Dashboard tables, the compliance panel, who can raise and decide on safety alerts, an On Hold switch for services, and small look-and-feel changes since 12 September 2026.
+description: Dashboard tables, the compliance panel, who can raise and decide on safety alerts, and small look-and-feel changes since 12 September 2026.
 sidebar_position: 0
 helpId: release-2026-11-09-smaller-changes
-keywords: [smaller changes, dashboard, activities needing follow-up, 0 entries, service users needing contact, compliance panel, compliance rail, pin panel, unpin panel, safety alert, raise alert, direct confirmation, sent for confirmation, has alert, on hold, allow on hold, placeholder, loading, care journey, service episode, kaiawhina, kaiāwhina]
+keywords: [smaller changes, dashboard, activities needing follow-up, 0 entries, service users needing contact, compliance panel, compliance rail, pin panel, unpin panel, safety alert, raise alert, direct confirmation, sent for confirmation, has alert, placeholder, loading, care journey, service episode, kaiawhina, kaiāwhina]
 ---
 
 import Callout from '@site/src/components/Callout';
@@ -43,6 +43,8 @@ heading.
   caption="An empty table is now just its heading and (0 entries)."
 />
 
+The card is now called **Pending exit approvals**.
+
 ## Compliance panel on a care journey
 
 **New in this release.**
@@ -77,14 +79,6 @@ are on the [Safety alerts](/manual/everyone/safety-alerts) page.
 | **Live since 17 September.** The "has alert" flag on <Term path="dashboard" /> and <Term path="serviceEpisode" /> lists shows only when that <Term path="serviceEpisode" /> itself has an active alert. | Everyone | Nothing to do. |
 | **New in this release.** **View Care Journey** in the alert review window now opens the <Term path="serviceEpisode" /> the alert was raised on. | Anyone reviewing an alert | Nothing to do. |
 | **New in this release.** A person-level alert with no category now shows the hover text **Safety alert**. It used to read **Safety alert: undefined**. | Everyone | Nothing to do. |
-
-## Some services do not allow On Hold
-
-**New in this release.**
-
-| What changed | Who sees it | What to do |
-|---|---|---|
-| A service can now choose not to allow On Hold. On those services, setting a <Term path="serviceEpisode" /> to On Hold is refused with the message **On Hold is not enabled for this service.** Most services still allow it. | Anyone who tries to put a <Term path="serviceEpisode" /> on hold, on a service that does not allow it | Do not try to hold it. Ask your administrator if you think your service should allow it. |
 
 ## How things look
 

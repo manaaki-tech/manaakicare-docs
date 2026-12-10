@@ -58,10 +58,15 @@ at the top of
 Start the new entry as usual. In step 1, choose the **service** and select the
 person (the real name, not the virtual client).
 
-The **Virtual Client (Optional)** card appears only when both are true:
+The **Virtual Client (Optional)** card appears only when all of these are true:
 
 - You have selected a person.
 - The service uses virtual clients.
+- The service links virtual clients to referrals. Some services close a virtual
+  client from its own page instead, and there the card does not show.
+
+There is one exception. If the referral already has a virtual client linked, the
+card shows even when the service does not link virtual clients to referrals.
 
 If you have not selected a person yet, the card is not there. Select the person
 first.
@@ -69,7 +74,7 @@ first.
 <Screen
   src="/img/manual/virtual-clients/linking-a-virtual-client/01-virtual-client-card.png"
   alt="The Virtual Client (Optional) card in step 1 of New Entry, with the Linking Rules listed underneath"
-  caption="The card only shows once you have chosen a person and a service that uses virtual clients."
+  caption="The card shows once you have chosen a person and a service that uses virtual clients and links them to referrals. It also shows if the referral already has a virtual client linked."
 />
 
 The card lists the **Linking Rules**. They are:
@@ -281,7 +286,7 @@ to **Open**. It can then be linked to a different <Term path="referral" />.
 
 - **There is no Virtual Client (Optional) card** — you may not have selected a
   person yet. Select one. If it is still missing, the service may not
-  use virtual clients. Ask your administrator. Your service may also work
+  use virtual clients, or may not link them to referrals. Ask your administrator. Your service may also work
   differently.
 - **A result row has a message and cannot be linked** — read the message. It says
   whether the virtual client is on another <Term path="referral" />, already
