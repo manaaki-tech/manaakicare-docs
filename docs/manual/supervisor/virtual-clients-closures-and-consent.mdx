@@ -18,21 +18,17 @@ import Callout from '@site/src/components/Callout';
 
 # Virtual clients: closures, accepting a referral and consent
 
-**By the end of this page** you will be able to close a person's involvement in a
-PO case, review closure requests from your team, and know exactly what changes
-when you accept a <Term path="referral" /> for a person who started as a virtual
-client.
+**By the end of this page** you will be able to close a virtual client, review
+your team's closure requests, and know what changes when you accept a
+<Term path="referral" /> for a virtual client.
 
-A virtual client is a placeholder for someone named in a Police email. It holds
-only a date of birth, a gender and an address. It never holds a name. This page
-is for supervisors and managers. The linking step belongs to the intake
-officer, and the day-to-day fixes belong to the <Term path="caseWorker" />.
-
-- [Linking a virtual client](/manual/intake-officer/linking-a-virtual-client)
-  covers the intake officer's side.
-- [Closing and fixing](/manual/case-worker/virtual-clients-closing-and-fixing)
-  covers what your team can do themselves.
-- The [overview](/virtual-clients/overview) explains the whole feature.
+This page is for supervisors and managers. A virtual client is a placeholder for
+someone named in a Police email. It holds a date of birth, a gender and an
+address, never a name. Other pages cover the rest:
+[linking a virtual client](/manual/intake-officer/linking-a-virtual-client)
+(intake officer),
+[closing and fixing](/manual/case-worker/virtual-clients-closing-and-fixing)
+(your team), and the [overview](/virtual-clients/overview).
 
 <Callout color="amber" title="Closing a person on a PO case is final">
 Approval cannot be undone, and a closed person cannot be reopened. If the same
@@ -42,263 +38,184 @@ closure date and reason before you click.
 
 ## What the statuses mean
 
-A virtual client and each person on a PO case show one of these statuses.
+A virtual client, and each person on a PO case, shows one of these statuses.
 
-| Status | What it means |
+| Status or badge | What it means |
 |--------|---------------|
 | **Open** | Work is being recorded. The person has not agreed to work with the service yet. |
 | **Closure requested** | Someone has asked to close them. A manager has not decided yet. |
 | **In care journey** | The person agreed, the <Term path="referral" /> was accepted, and a <Term path="serviceEpisode" /> is running. |
 | **Closed** | Finished. For a person on a PO case this is final. |
+| **Pre-consent** (badge) | The person has not agreed yet. |
+| **Consented** (badge) | The <Term path="referral" /> was accepted. |
 
-A virtual client also shows a badge. **Pre-consent** means the person has not
-agreed yet. **Consented** means the referral was accepted.
-
-The list of virtual clients has a status filter. It offers **Open**,
-**In Care Journey** and **Closed**. The list starts on **Open**. To remove your
-choice, use **Clear filters**. There is no **Closure requested** option, so use
-**Pending exit approvals** on the dashboard to find requests.
+The **Virtual Clients** list filter offers **Open**, **In Care Journey** and
+**Closed**, and starts on **Open**. **Clear filters** removes your choice. There
+is no **Closure requested** filter: use **Pending exit approvals** on the
+dashboard.
 
 ## Closing someone straight away
 
-To close a whole virtual client, start from the virtual client's own page. One
-dialog closes every PO case for that person that can be closed. You choose one
-closure date and one reason for all of them.
-
-To close one person's part in one PO case, start from the menu on their row on
-the PO case page instead. The menu item says **Close** if you can close straight
-away, and **Request closure** if not. The steps are in
+This closes a **whole virtual client**: every PO case for that person that can
+close, with one date and one reason. To close one person on one PO case, use the
+menu on their row on the PO case page. It says **Close** if you can close
+straight away, and **Request closure** if not. See
 [Closing a person on a PO case](/manual/case-worker/virtual-clients-closing-and-fixing#closing-a-person-on-a-po-case).
 
-You can close now, without asking anyone, only if the dialog shows the
-**Close now, or ask for approval?** question. If it does not, see the note
-after these steps.
+```mermaid
+flowchart TB
+    open["Record actions<br/>Close virtual client…"] --> q{"Do you see<br/>Close now, or ask for approval?"}
+    q -- "No, or you choose to ask" --> ask["Fill in, pick an approver<br/>press Send for approval"]
+    ask --> req["PO case shows<br/>Closure requested"]
+    q -- "Yes, and you choose Close now" --> now["Close now<br/>date and reason"]
+    now --> all{"Can every PO case close?"}
+    all -- "Yes" --> closed["Close virtual client<br/>virtual client is Closed"]
+    all -- "No" --> some["Close and a number of PO cases<br/>virtual client stays open"]
+```
 
-1. In the left menu, choose **Virtual Clients**.
-2. Select the row of the virtual client you want to close.
-3. At the top right of the virtual client's page, choose **Record actions**.
-4. Choose **Close virtual client…**.
+1. In the left menu, choose **Virtual Clients**, then select the virtual client.
+2. At the top right, choose **Record actions**, then **Close virtual client…**.
+   The dialog opens with the virtual client's number and the service under the
+   title, questions on the left and a summary on the right.
+3. Under **Close now, or ask for approval?**, choose **Close now** ("Straight
+   away, when you send this."). It is already chosen if you can close directly.
+4. Check **Closure date** (it starts on today). Under **Why is it being
+   closed?**, choose a reason. For Other, fill in "Say what the reason is".
+   **Anything to note?** is optional.
+5. If asked **How should the pending follow-ups close?**, choose **Cancel** (not
+   needed) or **Resolved** (done) for each.
+6. Read **What happens next**. It says whether the virtual client will close or
+   stay open. Then choose **Close virtual client**. If some PO
+   cases stay open, the button says **Close** and a number of PO cases.
 
-The **Close virtual client** dialog opens. The virtual client's number and the
-service name sit under the title. The questions are on the left. A summary is on
-the right.
+A message says what happened (see [Messages you might see](#messages-you-might-see)).
 
 {/* SCREENSHOT: the Close virtual client dialog with Close now chosen, a Closure date and a reason filled in, using neutral test data with no real names (PO123456 style numbers). Highlight the Close now card, the Closure date, the reason box and the Close virtual client button. Path when added: static/img/manual/virtual-clients/closures-and-consent/01-close-virtual-client-dialog.png. Alt: The Close virtual client dialog with Close now chosen, a closure date and a reason filled in, and a Close virtual client button at the bottom. Caption: Only people allowed to close directly see the Close now choice. */}
 
-5. Under **Close now, or ask for approval?**, choose **Close now**. Its hint says
-   "Straight away, when you send this." It is already chosen if you can close
-   directly.
-6. Check **Closure date**. It starts on today's date.
-7. Under **Why is it being closed?**, open the list and choose a reason.
-8. If the reason is Other, type what it is in the box that appears. The box says
-   "Say what the reason is".
-9. If it helps, add a few words under **Anything to note?**
-10. If the dialog asks **How should the pending follow-ups close?**, choose
-    **Cancel** or **Resolved** for each one. Choose **Cancel** if it is not
-    needed. Choose **Resolved** if it was done.
-11. Read the numbered steps under **What happens next**.
-12. Choose **Close virtual client**. If some PO cases will stay open, the button
-    says **Close** followed by the number of PO cases instead.
+**Good to know**
 
-The closure date cannot be after today. It cannot be earlier than the newest
-"reported" date among the PO cases being closed. The date picker stops you
-choosing those dates. If you type one anyway, you see one of two messages. One is **The end
-date cannot be in the future.** The other starts **The end date cannot be before
-PO case** and then gives the case number and the date it was reported. The field
-says **Closure date**, but these messages say "end date". They mean the same
-thing.
-
-Some reasons have a small **i** icon beside them. Hover over it to read what the
-reason means.
-
-If you press **Close virtual client** with something missing, the dialog shows
-what to fix. You may see **Add the end date.**, **Choose a reason.** or **Say
-what the other reason is.** These appear only after your first press.
-
-The dialog stays open until you choose **Cancel** or close it with the **X**.
-Clicking outside it does nothing.
+- The closure date cannot be after today, or before the newest "reported" date
+  of the PO cases being closed. The date picker will not let you choose those
+  dates.
+- Hover over the small **i** beside a reason to read what it means.
+- Only **Cancel** or the **X** closes the dialog. A click outside does nothing.
+- If you ask for approval, **Who should approve?** appears at the bottom.
 
 ### What the right-hand side shows
 
-- **Virtual client** shows the address, date of birth and gender. Anything not
-  recorded says **Not recorded**.
-- **PO cases to close** lists the PO cases this will close, with a count.
-- **Stays open** lists the PO cases that will not close, with a count. Each one
-  has a reason.
+| Part | Shows |
+|---|---|
+| **Virtual client** | Address, date of birth and gender. **Not recorded** where empty. |
+| **PO cases to close** | The PO cases this will close, with a count. |
+| **Stays open** | PO cases that will not close, with a count and a reason each. |
 
-The reasons you may see under **Stays open** are:
-
-- **Already closed.**
-- **Part of the Care Journey. It closes when the Care Journey closes.**
-- **Closure request waiting for review.**
-- **You are not assigned to this person. Assign yourself under "Assigned case
-  workers", or ask a manager or supervisor.**
-
-Your screen may use your organisation's own words in place of "Care Journey" and
-"case workers".
-
-The left side also lists **Others on PO case** with a number. These are the other
-people on those PO cases. Each one shows what happens to them:
-
-- **In a Care Journey. Closes when the Care Journey ends.**
-- **Has its own closure request waiting for review.**
-- **Stays open. Close them from their own page.**
-
-### After you choose Close virtual client
-
-A message tells you what happened. It is one of these:
-
-- **\{n PO cases\} closed. \{virtual client\} stays open.** Some PO cases could
-  not close. For example, "2 PO cases closed."
-- **\{virtual client\} is closed.** Everything closed.
-- **Closure request for \{n PO cases\} sent for approval.** This is the message
-  if you asked for approval instead of closing now.
-
-On your screen, the message shows the real numbers and references in place of
-the words in curly brackets here.
-
-If every PO case was closed, the virtual client becomes **Closed** too. If some
-stay open, the virtual client stays open. The **What happens next** step said
-which would happen before you sent it.
-
-### When you cannot close the virtual client
-
-If **Close virtual client…** is greyed out, the reason is written inside the
-menu item. You may see one of these:
-
-- **Consented: close through the Care Journey.**
-- **No PO cases linked.**
-- **Every PO case is closed.**
-- **No open PO case can be closed from here now.**
-- **To close this person, you need to be assigned. Assign yourself under
-  "Assigned case workers", or ask a manager or supervisor.**
-- **Every open PO case already has a closure request waiting for review.**
-- **Every open PO case is part of the Care Journey. They close when the Care
-  Journey closes.**
-
-<Callout color="teal" title="If you do not see the Close now question">
-If **Close now, or ask for approval?** is missing, your position is not allowed to
-close directly. The dialog sends your request to an approver instead. That is
-normal, not a fault. The button says **Send for approval**. The question
-**Who should approve?** appears at the bottom. Until it is decided, the PO case
-shows **Closure requested**.
-</Callout>
+On the left, **Others on PO case**, with a count, lists the other people on
+those PO cases and what happens to each. The texts for **Stays open** and **Others on PO case** are
+in [the tables below](#in-the-close-virtual-client-dialog).
 
 ## Reviewing closure requests {#review-a-closure}
 
-When someone asks to close a person, the request waits on the dashboard of
-everyone who can approve it. You can review it from there. You can also choose
-**Review** on a waiting PO case on the virtual client's own page.
+A request waits on the dashboard of everyone who can approve it.
 
-1. Open your dashboard.
-2. Find **Pending exit approvals**.
-3. Find the row you want.
-4. Choose **Review** on that row.
+```mermaid
+flowchart TB
+    dash["Pending exit approvals<br/>press Review"] --> badge{"Badge beside the title"}
+    badge -- "Awaiting your approval" --> pick{"Approve closure<br/>or Reject?"}
+    badge -- "Waiting for…" --> notyou["You cannot decide it"]
+    badge -- "Approved, Rejected, Withdrawn" --> done["Already decided<br/>only Close"]
+    pick -- "Approve closure" --> ap["Check the details<br/>Approve and close"]
+    ap --> c["Person is Closed<br/>this is final"]
+    pick -- "Reject" --> rj["Reason, 10 characters or more<br/>Reject request"]
+    rj --> o["Nothing closes<br/>requester sees your reason"]
+```
 
-The table also lists exit requests for a <Term path="serviceEpisode" />. For a
-closure request, the row shows:
-
-- The PO case address in bold, with the virtual client numbers under it.
-- Under **For**, the service name and, for a group, how many people are on the PO
-  case.
-- Under **Reason**, the closure reason. If the people in a group have different
-  reasons, it says **Different reasons**.
-
-The other columns are **Requested by**, **End date** and **Requested**.
-
-There is one row for each PO case. If several people on one PO case are waiting
-for you, they share a row. **Review** opens all of them together, so you decide
-for everyone on that PO case at once. This applies only to requests you are
-allowed to approve.
-
-A request you are not allowed to approve gets its own row. It has no **Review**
-button. Clicking the row does nothing.
-
-If nothing is waiting, you see only the heading **Pending exit approvals (0
-entries)**. There are no rows under it.
+1. Open your dashboard and find **Pending exit approvals**.
+2. Choose **Review** on the row. (Or choose **Review** on a waiting PO case on
+   the virtual client's own page.)
+3. Read the **If you approve** panel on the right.
+4. Choose **Approve closure** or **Reject**. The steps are below.
 
 {/* SCREENSHOT: dashboard Pending exit approvals widget showing one row per PO case, with at least one row for a PO case with several people on it. Use neutral test data with no real names or addresses. Highlight the For column and the Review button. Path when added: static/img/manual/virtual-clients/closures-and-consent/02-pending-exit-approvals.png. Alt: The Pending exit approvals table on the dashboard, with one row for each PO case and a Review button on each row. Caption: Each closure row is one PO case. Review opens everyone on it together. */}
 
-The **Review closure request** dialog opens. If you opened a group, the title is
-**Review closure requests**. Under the title it says who asked, and when.
+**The dashboard row.** The table also lists <Term path="serviceEpisode" /> exit
+requests. A closure row shows:
 
-A badge (a small label) beside the title tells you where the request stands:
+| Column | Shows |
+|---|---|
+| (first) | The PO case address in bold, with the virtual client numbers under it |
+| **For** | The service, and for a group, how many people are on the PO case |
+| **Reason** | The closure reason, or **Different reasons** for a mixed group |
+| **Requested by**, **End date**, **Requested** | Who, the end date, and when |
 
-- **Awaiting your approval**. You can approve or reject it.
-- **Waiting for** a name, or **Waiting for an approver**. You cannot approve it
-  yourself.
-- **Approved**, **Rejected** or **Withdrawn**. It has already been decided. The
-  only button is **Close**.
+- **One row per PO case.** Everyone on it waiting for you shares the row, and
+  **Review** opens them together. This applies only to requests you can approve.
+- **A request you cannot approve** has its own row, with no **Review** button.
+  Clicking it does nothing.
+- **Nothing waiting:** only the heading **Pending exit approvals (0 entries)**.
 
-The dialog shows the request, the person being closed, and the others on the PO
-case. On the right, a panel called **If you approve** lists each person the
-request touches. A tag beside each one says **Closes** or **Stays open**. Under
-the list, a line says the closure takes effect on a date. Read this panel before
-you choose.
+**The dialog.** It is titled **Review closure request** (**Review closure
+requests** for a group). Under the title: who asked, and when. It shows the
+request, the person being closed, and the others on the PO case. On the right,
+**If you approve** gives each person a **Closes** or **Stays open** tag, and a
+line with the date the closure takes effect.
 
-While you are only reading, a click outside the dialog closes it. Once you choose
-**Approve closure** or **Reject**, a click outside does nothing. This keeps what
-you typed.
+| Badge | What you can do |
+|---|---|
+| **Awaiting your approval** | Approve or reject. |
+| **Waiting for** a name, or **Waiting for an approver** | Nothing. You cannot approve it yourself. |
+| **Approved**, **Rejected** or **Withdrawn** | Nothing. It is decided. The only button is **Close**. |
+
+While you are only reading, a click outside closes the dialog. Once you choose
+**Approve closure** or **Reject**, it does not. This keeps what you typed.
 
 <Screen
   src="/img/manual/virtual-clients/closures-and-consent/11-review-closure-request.png"
   alt="The Review closure request dialog with an Awaiting your approval badge. On the left are the request, with its reason and closure date, and the person being closed. On the right are the PO case, an If you approve panel with a Closes tag beside each person, and the Approve closure and Reject buttons."
-  caption="Read the If you approve panel before you choose. The blank spaces in this picture are hidden names, including the name of the requester."
+  caption="Read the If you approve panel before you choose. The blank spaces are hidden names."
 />
 
 ### Approving
 
-1. In the **Review closure request** dialog, choose **Approve closure**.
-2. Read the line that says "Change anything that is wrong before approving."
-3. If you want to change something, edit **Closure date**, **Why is it being
-   closed?** or **Notes**.
-4. Choose **Approve and close**.
-
-Some requests in a group were sent with different details. Then the editing step
-is replaced by this message: "These requests were sent with different details, so
-each is approved as it was asked. To change one, review it from its virtual
-client." You cannot edit them here. Choose **Approve and close** to approve each
-as it was asked.
-
-Choose **Back** if you change your mind before you confirm. In the reason list,
-some reasons have the same **i** icon as in the closing dialog.
+1. Choose **Approve closure**.
+2. Read the line "Change anything that is wrong before approving." If needed,
+   change the numbered items (see the picture).
+3. Choose **Approve and close**.
 
 <Screen
   src="/img/manual/virtual-clients/closures-and-consent/13-approve-and-close.png"
   alt="The Review closure request dialog after Approve closure was chosen. The left side says Change anything that is wrong before approving, with three numbered items: Closure date, Why is it being closed?, and Notes, which is marked Optional. The right side has an Approve and close button and a Back button."
-  caption="The approve step. The blank space beside Requested by is a hidden name. The numbers 1, 2 and 3 are on the screen itself."
+  caption="The approve step. The numbers 1, 2 and 3 are on the screen itself. The blank space is a hidden name."
 />
 
-The numbers on the left of the picture match these three items:
-
 1. **Closure date**
-2. **Why is it being closed?**
-3. **Notes**, which is marked **Optional**
+2. **Why is it being closed?** (some reasons have the **i** icon)
+3. **Notes**, marked **Optional**
 
-A message starting **Approved.** tells you who is now closed. The status of each
-person changes to **Closed**. This is final.
+A message starting **Approved.** names who is now **Closed**. This is final.
+**Back** leaves without approving.
+
+If a group's requests were sent with different details, you cannot edit them
+here. Each is approved as it was asked (the message is in
+[the table below](#in-the-review-dialog)).
 
 ### Rejecting
 
-1. In the **Review closure request** dialog, choose **Reject**.
-2. Under **Why are you rejecting this?**, type your reason.
-3. Choose **Reject request**.
-
-You must give a reason of at least 10 characters. **Reject request** stays
-greyed out until you have. Under the box, a line counts down how many more
-characters you need. It also says the person who asked will see your reason.
-Once you have typed enough, it says they will see it with the request.
+1. Choose **Reject**.
+2. Under **Why are you rejecting this?**, type a reason of at least 10
+   characters. A line under the box counts down and says the person who asked
+   will see your reason. Once you have typed enough, it says they will see it
+   with the request.
+3. Choose **Reject request**. It is greyed out until the reason is long enough.
 
 <Screen
   src="/img/manual/virtual-clients/closures-and-consent/12-reject-with-reason.png"
   alt="The reject step of the Review closure request dialog. On the right, under Why are you rejecting this?, is an empty reason box. Below it a line says 10 more characters needed. Under that are a pale red Reject request button and a Back button."
-  caption="Nothing is typed yet, so the line says 10 more characters needed and Reject request is greyed out. The blank spaces in this picture are hidden names."
+  caption="Nothing typed yet, so Reject request is greyed out. The blank spaces are hidden names."
 />
 
-Choose **Back** to leave the reason step. What you typed is kept.
-
-After you reject, a message starting **Request rejected.** tells you who is open
-again. Nothing closes. The person who asked sees your reason on the request.
+A message starting **Request rejected.** names who is open again. Nothing
+closes. The person who asked sees your reason on the request. **Back** leaves
+the reason step and keeps what you typed.
 
 <Callout color="amber" title="Tell them yourself">
 If you want the person who asked to know sooner, tell them yourself, in person
@@ -307,66 +224,44 @@ or by message.
 
 ### Who can act on a request
 
-You can approve or reject a request when the screen shows **Approve closure**
-and **Reject**. When it shows "Waiting for" and a name, you cannot.
-
-You can also withdraw a request. Select the three-dot menu on the person's row,
-then **Withdraw closure request**. The person who asked can do this, and so can
-a manager or supervisor. The person goes back to their earlier status.
-
-The person who asked can also open their own waiting request. They see
-**Withdraw request** and **Close**.
+| Action | Who, and how |
+|---|---|
+| Approve or reject | You, when the dialog shows **Approve closure** and **Reject**. Not when it shows "Waiting for" and a name. |
+| Withdraw | The person who asked, or a manager or supervisor. Three-dot menu on the person's row, then **Withdraw closure request**. The person goes back to their earlier status. |
+| Open their own waiting request | The person who asked. They see **Withdraw request** and **Close**. |
 
 ## Who appears on the approver list
 
-When you send a closure for approval, **Who should approve?** lists staff by name
-and position. Under it, the dialog says "Only staff allowed to approve closures
-for this service are listed." The list shows who may approve. If someone is
+**Who should approve?** lists staff by name and position, under the line "Only
+staff allowed to approve closures for this service are listed." If someone is
 missing, ask your administrator.
 
-The **Pending exit approvals** card is on your dashboard. If a row has no
-**Review** button, you cannot approve that request. Ask your administrator.
-
-If a team member sees **Nobody else in this service can approve closures. Ask an
-admin to check the service's approval roles.**, nobody is available to approve
-for them. If they can close directly, their **Send for approval** card is greyed
-out too. It says "Nobody else in this service can approve a closure."
+When nobody can approve for a team member, they see **Nobody else in this
+service can approve closures. Ask an admin to check the service's approval
+roles.** If they can close directly, their **Send for approval** card is also
+greyed out: "Nobody else in this service can approve a closure." Ask your
+administrator to check who can approve closures on the service.
 
 {/* SCREENSHOT: the Close virtual client dialog where Who should approve? shows the message that nobody else in this service can approve closures. Use neutral test data, no real names. Path when added: static/img/manual/virtual-clients/closures-and-consent/06-no-approver-available.png. Alt: The Close virtual client dialog with the Who should approve? field showing a message that nobody else in the service can approve closures. Caption: This message means the approver list is empty for this person. Ask an administrator. */}
 
-In either case, ask your administrator to check who can approve closures on
-the service.
-
 ## Accepting a referral is consent
 
-If the intake officer chooses **Send for approval**, nothing changes on the
-virtual client when they submit the <Term path="referral" />. The change happens
-when you **accept** it.
+The virtual client changes when you **accept** the
+<Term path="referral" />, not when the intake officer submits it with **Send for
+approval**. Most services allocate directly: the intake officer chooses
+**Accept & assign Case Worker** on submit, because a manager has already approved
+the paper form. That accepts it at once, with the same changes. You may never see
+it as a request.
 
-Most services allocate directly. The intake officer chooses **Accept & assign
-Case Worker** when they submit, because a manager has already approved the paper
-form. The referral is accepted at that moment, and the same changes happen. You
-may never see it as a request to accept.
+| When you accept, this changes | This does not move |
+|---|---|
+| Badge becomes **Consented**; status **In care journey**; **Consented at** gets the date | **Assigned case workers.** Assign staff to the <Term path="serviceEpisode" /> in the normal way. |
+| A <Term path="serviceEpisode" /> is created | **PO cases** stay on the virtual client. They show as links, not copies. |
+| Notes are copied onto the <Term path="serviceEpisode" lower /> in date order, each keeping its PO number | |
+| Follow-ups are copied across, each keeping its status | |
 
-When you accept, this is exactly what happens:
-
-- The virtual client's badge changes to **Consented**.
-- Its status changes to **In care journey**.
-- **Consented at** is filled in with the date.
-- A <Term path="serviceEpisode" /> is created.
-- The virtual client's notes are copied onto the <Term path="serviceEpisode" />, in
-  date order. Each note keeps its PO number.
-- Its follow-ups are copied across too. Each keeps its status.
-
-Two things are not copied:
-
-- **Assigned case workers do not move across.** Assign staff to the
-  <Term path="serviceEpisode" /> in the normal way.
-- **PO cases stay on the virtual client.** They show as links, not copies.
-
-After consent you can no longer edit date of birth or gender on the virtual
-client, and the address is read-only. If a detail is wrong, update it on the
-person's record instead.
+After consent, date of birth, gender and address on the virtual client are
+read-only. Fix a wrong detail on the person's record.
 
 <Screen
   src="/img/manual/virtual-clients/closures-and-consent/07-virtual-client-consented.png"
@@ -374,11 +269,10 @@ person's record instead.
   caption="After acceptance the virtual client points to its care journey."
 />
 
-On the virtual client page, the **Care journey** reference (for example
-SEP-2026-ORG-00009) is a link. Click it and a side panel opens. It shows the care
-journey card, the case workers on it and the recent activities. The virtual
-client's notes show there as activities. Press **Open full care journey** in the
-panel to go to the care journey itself.
+The **Care journey** reference on the virtual client page (for example
+SEP-2026-ORG-00009) is a link. It opens a side panel with the care journey card,
+its case workers and recent activities, including the virtual client's notes.
+**Open full care journey** goes to the care journey itself.
 
 ### If you reject the referral
 
@@ -387,33 +281,27 @@ different <Term path="referral" />.
 
 ### If it still says Pre-consent
 
-If a virtual client still shows **Pre-consent** after you accepted the
-<Term path="referral" />, tell your administrator. There is no button to try
-again.
+If it still shows **Pre-consent** after you accepted the
+<Term path="referral" />, tell your administrator. There is no button to try again.
 
 ## When the care journey ends
 
 When the <Term path="serviceEpisode" /> is exited in the normal way, the virtual
-client becomes **Closed**.
-
-If that person is named in a later Police email, searching shows **Consented,
-care journey closed. Start a new virtual client.** The intake officer creates a
-new virtual client. The old one is never reopened. Both can point to the same
-person's record.
+client becomes **Closed**. If that person is in a later Police email, searching
+shows **Consented, care journey closed. Start a new virtual client.** The intake
+officer creates a new one. The old one is never reopened. Both can point to the
+same person's record.
 
 ## Other manager tasks
 
 ### Delete a PO case with no one on it
 
 1. Open the PO case.
-2. Open the case actions menu.
-3. Choose **Delete case**.
-4. Confirm in the **Delete PO case** dialog.
+2. Open the case actions menu and choose **Delete case**.
+3. Confirm in the **Delete PO case** dialog.
 
-A message says **PO case deleted successfully**.
-
-If **Delete case** is greyed out, the case still has people on it. The page
-says **Only a case with no one on it can be deleted.**
+A message says **PO case deleted successfully**. If **Delete case** is greyed
+out, the page says **Only a case with no one on it can be deleted.**
 
 {/* SCREENSHOT NEEDED — 08-delete-case-disabled.png
     Path when added: static/img/manual/virtual-clients/closures-and-consent/08-delete-case-disabled.png
@@ -426,42 +314,108 @@ says **Only a case with no one on it can be deleted.**
 
 Only managers and supervisors can delete a note. Staff can edit their own.
 
-1. Open the **Notes** section.
-2. Select the note in the list.
-3. In the reading pane, choose **Delete**.
+1. Open the **Notes** section and select the note.
+2. In the reading pane, choose **Delete**.
 
 ### Closure reasons
 
-You cannot change the list of closure reasons yourself. If a reason is missing or wrong, ask your
-administrator.
+You cannot change the list of closure reasons yourself. If a reason is missing
+or wrong, ask your administrator.
 
 ## Known limits
 
-- **No merge.** If the same person ended up as two virtual clients, you cannot
-  merge them. A relink moves one person on one PO case at a time.
+- **No merge.** Two virtual clients for one person cannot be merged. A relink
+  moves one person on one PO case at a time.
 - **Closing does not chain.** Closing a consented person does not prompt you to
   close a linked pre-consent person.
-- **Closed virtual clients drop out of New Entry search.** This applies to
-  those that never agreed to work with the service.
+- **Closed virtual clients drop out of New Entry search**, for those who never
+  agreed to work with the service.
 - **Joint notes can show as two rows.** One note about two people may appear
   twice in some lists.
-- **No Closure requested filter.** Use **Pending exit approvals** on the dashboard.
+- **No Closure requested filter.** Use **Pending exit approvals**.
+
+## Messages you might see
+
+Messages are quoted as the app shows them. Where they say Care Journey or case
+workers, your screen may use your organisation's own words. A number or name in
+\{curly brackets\} is filled in on your screen.
+
+### In the Close virtual client dialog
+
+<details>
+<summary>Show messages</summary>
+
+| Message | Where |
+|---|---|
+| **Already closed.** | Stays open |
+| **Part of the Care Journey. It closes when the Care Journey closes.** | Stays open |
+| **Closure request waiting for review.** | Stays open |
+| **You are not assigned to this person. Assign yourself under "Assigned case workers", or ask a manager or supervisor.** | Stays open |
+| **In a Care Journey. Closes when the Care Journey ends.** | Others on PO case |
+| **Has its own closure request waiting for review.** | Others on PO case |
+| **Stays open. Close them from their own page.** | Others on PO case |
+| **The end date cannot be in the future.** | Closure date |
+| **The end date cannot be before PO case** \{number\} … (the date it was reported) | Closure date. "End date" means **Closure date** |
+| **Add the end date.** / **Choose a reason.** / **Say what the other reason is.** | After your first press, when something is missing |
+
+</details>
+
+### After you choose Close virtual client
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What it means |
+|---|---|
+| **\{n PO cases\} closed. \{virtual client\} stays open.** (for example "2 PO cases closed.") | Some PO cases could not close, so the virtual client stays open. |
+| **\{virtual client\} is closed.** | Everything closed. The virtual client is **Closed**. |
+| **Closure request for \{n PO cases\} sent for approval.** | You asked for approval instead of closing now. |
+
+</details>
+
+### When you cannot close the virtual client
+
+<details>
+<summary>Show messages</summary>
+
+If **Close virtual client…** is greyed out, the reason is written in the menu item:
+
+- **Consented: close through the Care Journey.**
+- **No PO cases linked.**
+- **Every PO case is closed.**
+- **No open PO case can be closed from here now.**
+- **To close this person, you need to be assigned. Assign yourself under
+  "Assigned case workers", or ask a manager or supervisor.**
+- **Every open PO case already has a closure request waiting for review.**
+- **Every open PO case is part of the Care Journey. They close when the Care
+  Journey closes.**
+
+</details>
+
+### In the review dialog
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What it means |
+|---|---|
+| "These requests were sent with different details, so each is approved as it was asked. To change one, review it from its virtual client." | You cannot edit here. **Approve and close** approves each as it was asked. |
+| **Approved.** … | Names who is now **Closed**. |
+| **Request rejected.** … | Names who is open again. |
+
+</details>
 
 ## If your screen does not match this page
 
-- **No Virtual Clients menu.** Not every service uses virtual clients, and
-  yours may not. Ask your administrator.
-- **No Review button on a row of Pending exit approvals.** You cannot approve
-  that request. Ask your administrator.
-- **No Close now, or ask for approval? question.** Your position is not allowed
-  to close directly. Your request goes for approval.
-- **Close virtual client… is greyed out.** Read the reason written inside the
-  menu item. It tells you why.
-- **Delete case is greyed out.** The case still has people on it.
-- **Still Pre-consent after acceptance.** Tell your administrator. There is no
-  retry button.
-- **Anything else.** Take a photo of the screen and send it to your
-  administrator. Do not guess.
+| What you see | Likely reason | Who to ask |
+|---|---|---|
+| No **Virtual Clients** menu | Not every service uses virtual clients, and yours may not | Your administrator |
+| No **Review** button on a **Pending exit approvals** row | You cannot approve that request | Your administrator |
+| No **Close now, or ask for approval?** question | Your position cannot close directly. Your request goes for approval. That is normal | — |
+| **Close virtual client…** greyed out | The reason is written in the menu item ([list above](#when-you-cannot-close-the-virtual-client)) | — |
+| **Delete case** greyed out | The case still has people on it | — |
+| Still **Pre-consent** after acceptance | There is no retry button | Your administrator |
+| Anything else | | Send a photo of the screen to your administrator. Do not guess |
 
 Also see [Manager approval for exits](/releases/2026-09-12-exit-approval). It
 works the same way for <Term path="serviceEpisode" /> exits.
