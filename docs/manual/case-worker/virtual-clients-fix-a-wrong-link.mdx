@@ -1,0 +1,133 @@
+---
+title: Fixing a wrong link
+description: "How to move one person on a PO case to the right virtual client when you linked the wrong one, and what moves with them."
+keywords:
+  [
+    virtual client, PO case, relink, wrong virtual client, fix link, link to a different virtual client, duplicate, mistake, merge, kaimahi,
+  ]
+---
+
+import Callout from '@site/src/components/Callout';
+
+# Fixing a wrong link
+
+**By the end of this page** you will be able to move a person to the right
+virtual client if you linked the wrong one.
+
+You linked a person to the wrong virtual client, or created a new one when one
+already existed. You can move that one person, on that one PO case, to the right
+virtual client.
+
+<details>
+<summary>More detail</summary>
+
+There is no way to merge two virtual clients. Moving a person only moves them
+on this PO case. If the same mistake is on three PO cases, you fix it three
+times.
+
+**Who can do this**
+
+A manager or supervisor can do it. So can a case worker who is assigned to the
+virtual client the person is **currently** linked to. If the option is not in
+your menu, you are not in one of those groups.
+
+</details>
+
+## Move the person
+
+1. Open the PO case.
+2. Open the menu (**⋮**) on the person's row.
+3. Choose **Link to a different virtual client**.
+
+The **Relink person** dialog opens. It says "Move Police person number … to the
+virtual client it belongs to." A strip at the top shows where the person is
+moving from and where they are moving to.
+
+<Screen
+  src="/img/manual/virtual-clients/closing-and-fixing/07-relink-dialog.png"
+  alt="The Relink person dialog with the right virtual client chosen, a reason typed, and the Relink button ready."
+  caption="Pick the right virtual client, write why, then relink."
+/>
+
+1. Search for the virtual client the person belongs to. You can choose a new one if none exists.
+2. Choose the right result.
+3. In **Reason**, say why the person belongs there. For example, matching names in the Police email.
+4. Choose the button at the bottom. It reads **Relink to VC-…** with the number, or **Relink to a new virtual client**.
+
+The **Reason** is required. It is kept in the history of both virtual clients.
+When it works, a message says who moved from where, and how many notes and
+follow-ups went with them.
+
+<Screen
+  src="/img/manual/virtual-clients/closing-and-fixing/08-relink-result.png"
+  alt="The PO case page after a relink, with the success message and the person's row showing the new virtual client."
+  caption="The message says how many notes and follow-ups moved."
+/>
+
+## What moves, and what does not
+
+| Item | Moves with the person? |
+|---|---|
+| Police person number | Yes |
+| Role on this case | Yes |
+| Status on this case | Yes |
+| Address given on this case | Yes |
+| This PO case's notes and follow-ups | Yes |
+| Assigned case workers | **No.** Assign them on the new virtual client if they should still see this person. |
+
+<details>
+<summary>More detail</summary>
+
+What happens to the two virtual clients depends on their state.
+
+| If | Then |
+|---|---|
+| The old virtual client has nothing left on it | It is removed. |
+| The old virtual client never agreed to work with the service and has no open PO cases left | Its status becomes **Closed**. |
+| The new virtual client is closed and never agreed to work with the service | It is reopened, as long as the person you moved is not closed. |
+| The new virtual client is already in a <Term path="serviceEpisode" /> | The PO case is attached to it, and the notes are copied onto the <Term path="serviceEpisode" />. |
+
+**When it is refused**
+
+Relinking is refused if:
+
+- the person is in a <Term path="serviceEpisode" />,
+- any of the person's notes have already been copied onto a
+  <Term path="serviceEpisode" />,
+- the virtual client you chose is already on this PO case,
+- the virtual client you chose is the one they are on now, or
+- the virtual client you chose has agreed to work with the service and that work
+  has closed.
+
+If you are refused, check the list above for the reason.
+
+</details>
+
+## Messages you might see
+
+### Messages when you fix a link
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What it means |
+|---|---|
+| **Choose a person from the search, or create a new one.** | You have not chosen a virtual client yet. |
+| **Enter a reason** | **Reason** is empty. |
+
+</details>
+
+## If your screen does not match this page
+
+| What you see | Likely reason | Who to ask |
+|---|---|---|
+| No **Link to a different virtual client** | Only managers, supervisors and the case worker assigned to the current virtual client see it. | — |
+| Relink says no, and nothing here explains why | This page does not say. Do not try to work around it by creating a duplicate. | Your manager. Tell them what the screen said. |
+| The wording is different from this page | The screen is right and this page needs fixing. | Your manager. Say what you see. |
+
+## What next
+
+- Adding people and reading search results:
+  [adding a person to a PO case](/manual/case-worker/virtual-clients-add-a-person).
+- Closing a person instead: [closing one person on a PO case](/manual/case-worker/virtual-clients-close-a-person).
+- The big picture: [how virtual clients work](/virtual-clients/overview).

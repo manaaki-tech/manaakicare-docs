@@ -1,0 +1,253 @@
+---
+title: Adding a person to a PO case
+description: "How to add each person named in a Police email to a PO case: search first, read the results, reopen someone closed before, and fill in address, number and role."
+keywords:
+  [
+    virtual client, PO case, add person, Police person number, role on this case, perpetrator, victim, mutual participant, placeholder, pre-consent, before consent, no name, duplicate, search first, search results, reopen, activate, closed before, whanau, whānau, kaiāwhina, kaimahi,
+  ]
+---
+
+import Callout from '@site/src/components/Callout';
+
+# Adding a person to a PO case
+
+**By the end of this page** you will have added each person named in a Police
+email to a PO case, and know what to do with every kind of search result.
+
+You add a person in the same way in two places:
+
+- On the **New PO case** page, under **People on this case**.
+- Later, on the case page. Open the case, then click **Add person**. The form
+  there is headed "Add a person to PO..." and says "Search for an existing
+  virtual client, or create a new one."
+
+<Callout color="amber" title="Always search before you create">
+The system has no merge for duplicate virtual clients. If you create one by
+mistake, it stays. Search first, every time, even if you think the person is
+new.
+</Callout>
+
+```mermaid
+flowchart TB
+    s["Search by number, address<br/>or date of birth"] --> r{"Message on the row?"}
+    r -- "No message, or Ongoing…" --> ex["Choose"]
+    r -- "Closed, not consented" --> cl["Choose"]
+    cl --> q{"Reopen them for<br/>this PO case?"}
+    q -- "Yes" --> y["Yes, reopen and work this PO case"]
+    q -- "No" --> n["No, add it to their history only"]
+    r -- "Consented, … closed" --> nw["Create new"]
+    s -- "Nothing is right" --> none["None of these.<br/>Create a new virtual client"]
+```
+
+## Search
+
+The first part is headed **Find someone already known to the service**.
+
+1. Type in one or more of these: **Police person number or virtual client
+   number**, **Address**, or **Date of birth**.
+2. Choose a **Gender** if you want to narrow the search. It starts on **Any**.
+3. Click **Search**.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/04-search-for-a-person.png"
+  alt="The Find someone already known to the service form with five numbered fields and the Search button."
+  caption="Fill in what the Police email gives you, then press Search. The top-right button in this picture shows its older name, Register PO Case. It now says + PO case."
+/>
+
+<details>
+<summary>More detail</summary>
+
+The search needs at least 2 characters in the number box or the address box, or a
+date of birth. Gender on its own is not enough. If you try, you see: "Add a date
+of birth, a Police person number, or an address. Gender alone matches too many
+people."
+
+It matches part of a number, and capital letters do not matter. You can type only
+the last digits: 00008 finds VC-2026-ORG-00008. A search by date of birth or by
+address gives the same results and messages.
+
+</details>
+
+## Read the results
+
+Each row has a button. The button and any message depend on the person.
+
+| Message on the row | What it means | What to do |
+| --- | --- | --- |
+| No message | An open virtual client who has not yet agreed to work with the service. | Click **Choose** if it is the right person. |
+| Ongoing care journey. This PO# will be added to it. | The person agreed and their <Term path="serviceEpisode" /> is running. | Click **Choose**. The PO case is attached straight to their <Term path="serviceEpisode" />. New notes go there too. |
+| Closed, not consented. You will be asked whether to reopen them. | The virtual client was closed and the person never agreed to work with the service. | Click **Choose**, then answer the question below. |
+| Consented, care journey closed. Start a new virtual client. | The person agreed, and their <Term path="serviceEpisode" /> has ended. | Click **Create new**. There is no **Choose** button. The new form opens with date of birth and gender filled in. |
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/05-search-results.png"
+  alt="Search results for a PO number: five virtual clients with a Choose button each, two of them carrying the message Ongoing care journey, and the None of these link at the bottom."
+  caption="Rows with no message are open virtual clients. Read any message under a row before you press anything."
+/>
+
+<details>
+<summary>More detail</summary>
+
+Results appear under "n matches for ..." with the question "Is it one of these
+people?" If nothing matches, you see "No matches for ...".
+
+A virtual client whose <Term path="serviceEpisode" /> has closed is never
+reopened. That is why the only choice is a new one.
+
+The search only shows virtual clients on services you are staff on. It hides
+virtual clients who have agreed to work with the service, except in two cases:
+the **Ongoing care journey** and **Consented, care journey closed** rows above.
+
+</details>
+
+**If nothing is right**, click the link at the bottom: **None of these. Create a
+new virtual client**. It only appears after you have searched.
+
+## Someone who was closed before {#when-the-person-turns-up-again}
+
+Someone may be named in a later Police email. When you search for them on the
+PO case page, the result row tells you what state they are in. Two results
+matter after a closure.
+
+| The row reads | What it means for you |
+|---|---|
+| "Closed, not consented. You will be asked whether to reopen them." | They never agreed to work with the service and were closed. Follow the steps below. |
+| "Consented, care journey closed. Start a new virtual client." | They agreed to work with the service and that work has finished. You can only choose **Create new**. The old virtual client is never reopened. |
+
+For the first row:
+
+<Screen
+  src="/img/manual/virtual-clients/closing-and-fixing/06-activate-question.png"
+  alt="The question for a closed virtual client, with an answer to reopen work and an answer to record it as history only."
+  caption="Choosing a closed person who never agreed to work with the service brings up this question. This picture shows older wording."
+/>
+
+1. On that row, choose **Choose**.
+2. Answer the question **Reopen them for this PO case?**
+3. Pick **Yes, reopen and work this PO case** if you will be working with them on this PO case.
+4. Or pick **No, add it to their history only** if you are only recording that they were named.
+5. Choose **Add person to case**.
+
+<details>
+<summary>More detail</summary>
+
+If you skip the question, you see "Choose whether to reopen this person for this PO case."
+
+The full list of result messages is in
+[the search results table](#read-the-results).
+
+</details>
+
+## What you chose
+
+For a new virtual client, fill in what the email gives you:
+
+- **Date of birth** — optional, if Police provided it.
+- **Gender** — male, female, non-binary, other, prefer not to say. Leave it blank
+  if unknown.
+
+<details>
+<summary>More detail</summary>
+
+After **Choose**, a card shows "VC-... chosen". After creating a new one, it shows
+**New virtual client**. Either card has a **Change** button if you picked the
+wrong one.
+
+The system never asks for a name.
+
+</details>
+
+## Address, number and role
+
+1. Under **Use address from:**, pick an address to copy, or choose **Enter
+   address manually**. One click copies the address, and the fields stay
+   editable.
+2. Fill in the address fields: **Street address**, **Unit, flat or floor**,
+   **Suburb**, **Town or city**, **Region**, postcode and country.
+3. In **Police person number**, type the number from the email, for example P1
+   or V2. This is optional. If you leave it blank, the system builds one from the
+   role, the PO case number and the date of birth.
+4. Under **Role on this case**, click one chip: **Perpetrator**, **Victim**,
+   **Mutual Participant** or **Not stated**.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/07-address-number-and-role.png"
+  alt="The address, Police person number and role section of the Add person form, with four numbered areas."
+  caption="Role is required. Police person number is optional. The top-right button in this picture shows its older name, Register PO Case. It now says + PO case."
+/>
+
+<details>
+<summary>More detail</summary>
+
+The address is the one given in the Police report. The form says: "As given in
+the Police report. Their other cases keep their own address."
+
+**Role on this case** is required. If you skip it, you see "Choose this person's
+role on the case."
+
+</details>
+
+## Add them to the case
+
+| Where you are | Click | What happens |
+| --- | --- | --- |
+| **New PO case** page | **Add to case** | The person appears in a list headed **People on this case · n**. Each row says "Linked to VC-..." or "Creates a new virtual client", with a role chip, an edit icon and a remove icon. |
+| The case page | **Add person to case** | **Person added successfully**. The button stays greyed out until you have chosen or created a person. A hint under it says: "Choose a person from the results, or create a new one, to continue." |
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/08-people-on-this-case.png"
+  alt="The People on this case card of a PO case page, listing two people with their Police number, role and status."
+  caption="You can add more people from here at any time."
+/>
+
+<details>
+<summary>More detail</summary>
+
+To add the next person on the **New PO case** page, the heading changes to "Add
+the next person (search first to avoid duplicates)". Repeat from the search.
+
+**Two rules to know.**
+
+- The same person cannot be on the same PO case twice.
+- A **Police person number** can be used only once on a case. If you type one
+  that is already there, you see "Another person on this case already has this
+  number".
+
+</details>
+
+## Fix a mistake on a person
+
+On the case page, click the pencil beside the person. The **Edit person** window
+opens. You can change the Police person number there.
+
+<details>
+<summary>More detail</summary>
+
+If you leave it empty, you see "Enter the Police person number".
+
+</details>
+
+## Messages you might see
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What it means |
+|---|---|
+| **Choose whether to reopen this person for this PO case.** | You skipped the question **Reopen them for this PO case?** |
+
+</details>
+
+## If your screen does not match this page
+
+| What you see | Likely reason | Who to ask |
+|---|---|---|
+| No **Add person** button on a case page | You are not allowed to change that PO case | Your administrator |
+| The person you expect is not in the search results | The search shows only virtual clients on your own services, and hides people who have agreed to work with the service unless their <Term path="serviceEpisode" /> is running or has closed. Try the last digits of the number, or a date of birth | — |
+| Something else looks different | | Your administrator. Tell them what you see. Do not guess which button to press |
+
+## What next
+
+- Linked the wrong virtual client? See [fixing a wrong link](/manual/case-worker/virtual-clients-fix-a-wrong-link).
+- Closing a person: [closing one person on a PO case](/manual/case-worker/virtual-clients-close-a-person).
+- [Notes and follow-ups](/manual/case-worker/virtual-clients-notes-and-follow-ups)
