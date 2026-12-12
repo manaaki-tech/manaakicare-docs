@@ -11,10 +11,10 @@ import Screen from '@site/src/components/Screen';
 
 # Closing a <Term path="serviceEpisode" />
 
-Ending a <Term path="serviceEpisode" /> — whether service was completed successfully or ended for another reason — starts from the **Actions** menu on the episode's Overview tab: choose **Exit <Term path="serviceEpisode" />**.
+Ending a <Term path="serviceEpisode" /> — whether service was completed successfully or ended for another reason — starts from the **Record actions** button on the <Term path="serviceEpisode" />'s Overview tab: choose **Exit <Term path="serviceEpisode" />…**.
 
 <Callout color="teal" title="You may be requesting rather than closing">
-Usually only supervisors and managers can close directly. If you cannot, exiting submits a request for a manager to approve instead of closing the <Term path="serviceEpisode" /> immediately, the dialog is titled **Request <Term path="serviceEpisode" /> Exit**, and you'll also pick an approver. The fields below are the same either way. If you can close directly, the dialog first asks you to choose **Complete now** or **Send for approval**. **Send for approval** passes it to another manager. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
+Usually only supervisors and managers can close directly. If you cannot, exiting submits a request for a manager to approve instead of closing the <Term path="serviceEpisode" /> immediately, the dialog is titled **Request <Term path="serviceEpisode" /> exit**, and you'll also answer **Who should approve?** by picking a manager. The fields below are the same either way. If you can close directly, the dialog first asks you to choose **Complete now** or **Send for approval**. **Send for approval** passes it to another manager. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
 </Callout>
 
 <Callout color="amber" title="This cannot be undone">
@@ -23,9 +23,9 @@ Once an episode is Completed or Closed, its status is final — there's no actio
 
 ## Completion vs closure
 
-The dialog uses a single **Closure Reason** field, but the reason you pick decides whether the episode ends as **Completed** or **Closed**:
+The dialog asks **Why and when is the <Term path="serviceEpisode" /> ending?** You pick the reason from the box that reads **Select a closure reason**. The reason you pick decides whether the <Term path="serviceEpisode" /> ends as **Completed** or **Closed**:
 
-| Closure Reason | Resulting status |
+| Closure reason | Resulting status |
 |-----------------|-------------------|
 | **Service completed** | **Completed** |
 | Anything else — released from prison, transferred to another service, moved out of area, left against advice, left without notice, left involuntarily, imprisoned, sanctioned by drug court, consent withdrawn, died, other, not stated | **Closed** |
@@ -44,23 +44,29 @@ These explanations are worth reading when two reasons sound similar. Picking the
 
 ## What you provide
 
-| Field | Required | Notes |
-|-------|----------|-------|
-| **Closure Reason** | Yes | Selects Completed vs Closed as above |
-| **Exit Summary** | Yes | Free text. The form won't let you submit until you've written at least 10 characters. Replaces the old Exit Summary Document upload. |
-| **End Date** | Yes | Cannot be after today |
-| **Please specify** | Only if reason is "Other" | Free text |
-| **Return options discussed** | No | A tick box, recorded with the closure |
-| **Follow-up required** | No | If ticked, a **Follow-up date** is required (up to six months out) |
+The dialog has two columns. The numbered questions are on the left. On the right are the things that must be done before the <Term path="serviceEpisode" /> can close, a **What happens next** list, and the buttons. The **What happens next** list tells you what will happen when you press the button.
 
-If any closure requirements are still outstanding, they're listed as blockers. To go ahead, turn on **Override** and write a **Justification for override** before the button at the bottom becomes available.
+| Question | Required | Notes |
+|----------|----------|-------|
+| **Why and when is the <Term path="serviceEpisode" /> ending?** | Yes | Pick the reason from **Select a closure reason**. It decides Completed vs Closed as above. |
+| The date box beside the reason | Yes | Cannot be after today |
+| A box that reads **Say what the reason is** | Only if reason is "Other" | Free text |
+| **Summarise the <Term path="serviceEpisode" />** | Yes | Free text. You can't send until you've written at least 10 characters. A line under the box says how many more you need. Replaces the old Exit Summary Document upload. |
+| **Return options discussed**, under **Which apply?** | No | A button that shows a tick when it is on. Recorded with the closure. |
+| **Follow-up required**, under **Which apply?** | No | A button that shows a tick when it is on. If it is on, a **Follow-up date** is required (up to six months out). |
+
+If you press the button before everything required is filled in, a message appears under each question that is missing an answer.
+
+If any closure requirements are still outstanding, they're listed on the right under **Before this <Term path="serviceEpisode" /> can close**. To go ahead, switch on **Close without these**. Then answer **Why close without them?** in at least 20 characters.
 
 ## Withdrawing consent as part of closure
 
-If you select **Consent Withdrawn** as the closure reason, the dialog adds a dedicated section: a reason for the withdrawal, and a checkbox confirming the client has requested it. Both are required before you can proceed, and the button changes to **Complete & Withdraw Consent**.
+If you select **Consent Withdrawn** as the closure reason, the dialog adds a dedicated section: **Reason for withdrawal**, and a checkbox that reads **I confirm the client has requested consent withdrawal**. Both are required before you can proceed. If you are closing directly, the button changes to **Complete and withdraw consent**.
 
 <Callout color="amber" title="Withdrawing consent affects more than this episode">
 Consent is withdrawn at the <Term path="referral" /> level, not just this episode. If the client has other open <Term path="serviceEpisode" plural /> under the same <Term path="referral" />, those are closed too — not just the one you're closing here.
+
+The dialog itself says "Active <Term path="serviceEpisode" plural /> will need to be reviewed by assigned kaimahi". In fact they close straight away.
 </Callout>
 
 ## What happens automatically
@@ -69,7 +75,7 @@ Completing this dialog:
 
 - Sets the episode's status to **Completed** or **Closed**, and records the end date and closure reason on it
 - Sets the linked <Term path="referral" />'s status to match (**Completed** or **Closed**)
-- Creates an "Exit Episode" activity recording the reason and what you wrote in the Exit Summary, visible on the episode's Activities tab. In that activity the summary is labelled **Closure Notes**, which is the field's older name
+- Creates an "Exit Episode" activity recording the reason and what you wrote in your summary, visible on the episode's Activities tab. In that activity the summary is labelled **Closure Notes**, which is the field's older name
 
 ## After closing
 

@@ -107,5 +107,11 @@
 
   "vc-chosen-39": {"boxes": [[695, 213, 98, 18, 1000, 222]], "notes": "Customer name under the VC number on the chosen card. Item 39."},
 
-  "vc-approver-14": {"boxes": [[599, 445, 134, 37, 728, 450], [596, 485, 142, 36, 725, 503], [596, 604, 142, 36, 725, 622]], "notes": "Approver list: 'Manager E2E-WK' (highlighted row, teal fill), 'Manager2 E2E-WK' and a third account that is a real person's name (test accounts carrying a customer abbreviation, and a real staff name). Maia Sample and Moana Sample stay. Item 14."}
+  "vc-approver-14": {"boxes": [[599, 445, 134, 37, 728, 450], [596, 485, 142, 36, 725, 503], [596, 604, 142, 36, 725, 622]], "notes": "Approver list: 'Manager E2E-WK' (highlighted row, teal fill), 'Manager2 E2E-WK' and a third account that is a real person's name (test accounts carrying a customer abbreviation, and a real staff name). Maia Sample and Moana Sample stay. Item 14."},
+
+  "vcs-1209-listing": {"boxes": [[284, 120, 220, 20, 700, 130], [1236, 421, 166, 37, 1230, 440], [1236, 459, 166, 37, 1230, 478], [1236, 497, 166, 37, 1230, 516], [1236, 535, 166, 37, 1230, 554], [1236, 573, 166, 60, 1230, 600]], "notes": "ListingPage.png (2026-12-09), output register-and-add-people/09-virtual-clients-list-address-check.png. Organisation name under the 'Virtual Clients' heading, and the Kaiawhina column body (three staff names; 'None' cells painted too). One box per row so the row dividers survive. The 'Kaiawhina' column heading is kept. Applied by tools/redact_virtual_clients_screens.py."},
+
+  "vcs-1209-address": {"boxes": [[192, 371, 138, 19, 600, 379], [200, 522, 136, 19, 600, 531], [200, 671, 136, 14, 600, 678], [167, 342, 37, 14, 300, 348], [196, 493, 36, 14, 300, 500], [196, 644, 36, 14, 300, 651]], "notes": "AddressSearchResults.png (2026-12-09), output register-and-add-people/10-address-check-results.png. The dot-separated organisation text after the gender on each of the three person cards, including the separator dot, plus the organisation code segment of each reference number (the middle segment of the three VC numbers). Birth date and gender kept. Applied by tools/redact_virtual_clients_screens.py."},
+
+  "vcs-1209-record-actions": {"boxes": [], "notes": "RecordActions_button.png (2026-12-09), output closing-and-fixing/09-record-actions-close-virtual-client.png. Shows no personal or organisation name; copied without redaction (re-encoded by pngkit)."}
 }

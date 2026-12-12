@@ -1,11 +1,12 @@
 ---
 title: Moving work between staff
-description: Adding, replacing and handing over the staff assigned to someone
+description: Adding, replacing and handing over the staff assigned to someone, one at a time or many at once
 sidebar_position: 2
 keywords:
   [
     manage staff, assign, reassign, allocate, primary, handover, add staff member,
-    kaimahi, kaiawhina, caseload transfer,
+    kaimahi, kaiawhina, caseload transfer, bulk assign, assign many, assign several,
+    tick boxes, select several, allocate many, move caseload,
   ]
 ---
 
@@ -26,6 +27,10 @@ Changing who is assigned needs permission that a <Term path="caseWorker" /> does
 not have. If you are a supervisor or a manager you will see a
 **Manage** button on the staff card; if you cannot see it, this is not your job
 and you should not need this page.
+
+This part of the page is for one <Term path="serviceEpisode" /> at a time. To give
+many <Term path="serviceEpisode" plural /> a <Term path="caseWorker" /> in one go, see
+[Assign kaimahi to many <Term path="serviceEpisode" plural /> at once](#bulk-assign).
 
 ## Opening the list
 
@@ -80,14 +85,282 @@ them why. A handover still needs the conversation about where the work has got
 to.
 </Callout>
 
+## Assign kaimahi to many <Term path="serviceEpisode" plural /> at once {#bulk-assign}
+
+**By the end of this section** you will have given a <Term path="caseWorker" /> to
+several <Term path="serviceEpisode" plural /> in one go. You will also know what to
+do about any that did not save.
+
+To change one <Term path="serviceEpisode" /> at a time, use
+[Opening the list](#opening-the-list) above instead.
+
+<Callout color="teal" title="Your screen may use different words">
+The messages quoted below say "care journey". Your screen may use your
+organisation's word instead.
+</Callout>
+
+```mermaid
+flowchart TB
+    tick["Tick rows in the list<br/>up to 100"] --> bar["Press Assign kaimahi<br/>in the bar"]
+    bar --> mode{"Which choice?"}
+    mode -- "Same kaimahi for all" --> same["Pick one kaimahi<br/>preview shows every row"]
+    mode -- "Choose for each" --> each["Pick a kaimahi per row<br/>shows N of M chosen"]
+    same --> go["Press Assign to …<br/>nothing is saved before this"]
+    each --> go
+    go --> res["Results<br/>Assigned, and Couldn't assign if any failed"]
+```
+
+For **Same kaimahi for all**, the window shows each ticked row before you save.
+
+### Tick the rows
+
+1. Open **In-progress Journeys** from the menu. Your organisation may have renamed this item.
+2. In the first column, click the tick box on a row. A tick appears in the box.
+3. Look at the bar that has appeared. It shows how many you have ticked, then the word **selected**.
+4. Tick more rows in the same way.
+5. To tick rows on another page of the list, move to that page as you normally do. Your ticks stay.
+
+<Screen
+  src="/img/manual/journey/01-care-journeys-ticked-rows.png"
+  alt="The list of care journeys with three rows ticked. A bar at the bottom reads 10 care journeys selected, with a Clear button and an Assign kaimahi button."
+  caption="Ticked rows are shaded. Only some of the ticked rows can be seen here. Names are hidden in this picture."
+/>
+
+The bar has two buttons: **Clear** and **Assign kaimahi**.
+
+{/* SCREENSHOT: a greyed-out row with the hover text "You're not a manager of ..." showing over its tick box. Sandbox, neutral test data, no real names. */}
+
+<details>
+<summary>More detail</summary>
+
+**Who sees the tick boxes**
+
+You see tick boxes only when you are looking at the list of open
+<Term path="serviceEpisode" plural /> and are not a <Term path="caseWorker" /> or a
+social worker. You must also be a system administrator, or be set up as a manager
+on at least one service. For most people that last part is about your position
+on a service, not the name of your role.
+
+| Who you are | What you see |
+|---|---|
+| A system administrator | Tick boxes on every row, which you can tick. You do not need to be a manager of a service. |
+| A manager on at least one service | Tick boxes on every row. Rows for services you do not manage are greyed out. You cannot tick them. |
+| A supervisor who is not a manager on any service | No tick boxes. |
+
+**More about ticking**
+
+The box at the top of the first column ticks every row on that page that you are
+allowed to tick. On a wide screen the bar also says: "Click a row to tick it, or a
+name to open it. Up to 100 at a time."
+
+**Rows you cannot tick**
+
+| What you see | Why |
+|---|---|
+| A greyed-out tick box | You are not a manager of that row's service. Hover over the tick box, not the rest of the row. The text reads "You're not a manager of" and the service name. |
+| No more rows will tick | You can tick up to 100 rows. No message tells you this. |
+
+**What clicking a row does**
+
+| What you click | Nothing is ticked yet | Something is already ticked |
+|----------------|-----------------------|-----------------------------|
+| The row | Opens the <Term path="serviceEpisode" /> | Ticks the row, or unticks it if it was ticked |
+| The person's name | Opens the <Term path="serviceEpisode" /> | Opens the <Term path="serviceEpisode" /> |
+| The tick box | Ticks the row | Ticks or unticks the row |
+| A greyed-out row | Opens the <Term path="serviceEpisode" /> | Does nothing |
+
+**How long ticks last**
+
+| You | Your ticks |
+|---|---|
+| Leave the list and come back in the same browser tab | Are still there |
+| Switch to another tab above the list, such as from **All open** to **Active** | Are all cleared |
+
+</details>
+
+### Give them a kaimahi
+
+You can pick one <Term path="caseWorker" /> for every ticked row, or a different one
+for each. Nothing is saved until you click the button at the bottom of the window.
+
+#### The same kaimahi for all
+
+1. With rows ticked, click **Assign kaimahi** in the bar. The window opens on **Same kaimahi for all**. Leave it there.
+2. Check the line under the title. It says how many are selected, and that nothing is saved until you press the button at the bottom.
+3. Click the **Kaimahi** box. It reads **Choose a kaimahi** until you pick someone.
+4. Click the person you want. Each choice shows a name, then service names.
+5. Look at the preview under the box. It now starts with **Will assign**, then the name and the number of rows.
+6. If this person should be primary, make sure **Make them the primary kaimahi** is ticked.
+
+<Screen
+  src="/img/manual/journey/02-assign-same-for-all.png"
+  alt="The Assign kaimahi window on Same kaimahi for all. The Kaimahi box reads Choose a kaimahi. Under it is the Make them the primary kaimahi box with its helper line. The button at the bottom reads Assign to 0 care journeys and is greyed out."
+  caption="The window as it first opens, before anyone is chosen."
+  narrow
+/>
+
+<details>
+<summary>More detail</summary>
+
+Under the primary box the window says: "Replaces the current primary on any care
+journey that has one." The box starts ticked only when none of the ticked
+<Term path="serviceEpisode" plural /> has anyone assigned yet.
+
+</details>
+
+**If the Kaimahi box shows a message**
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What it means or what to do |
+|---|---|
+| **No kaimahi on these services** | There is nobody to pick. |
+| **Loading kaimahi…** | Wait a moment. |
+| "We couldn't load the kaimahi for these services. Close and try again." | Click **Cancel** and start again. |
+
+</details>
+
+#### A different kaimahi for each
+
+1. With rows ticked, click **Assign kaimahi** in the bar. The window opens.
+2. Click **Choose for each**. The window shows one row for each ticked <Term path="serviceEpisode" />.
+3. Look at the line above the rows. It says how many you have chosen, for example "2 of 5 chosen".
+4. In a row, click the box and pick a kaimahi. The choices are the staff on that row's service.
+5. To leave a row alone, leave its box on **Leave as is**. Those rows are not changed.
+6. If that person should be primary, tick **Primary** in the same row. It starts ticked only where nobody is assigned yet.
+
+<Screen
+  src="/img/manual/journey/03-assign-choose-for-each.png"
+  alt="The Assign kaimahi window on Choose for each. The line above the rows reads 1 of 10 chosen. The first row is left on Leave as is. The second row has a kaimahi chosen, with its name hidden, and Primary ticked. The button at the bottom reads Assign to 1 care journey."
+  caption="One row is chosen and one is left on Leave as is. The chosen name is hidden."
+  narrow
+/>
+
+### Check the preview before you save
+
+<Screen
+  src="/img/manual/journey/04-assign-preview-skipped-no-change.png"
+  alt="The preview list in the Assign kaimahi window. The line above the list reads Will assign to 5 care journeys, 4 skipped. Rows are labelled Ready, No change and Skipped. Notes read Joins, Already assigned, nothing to change, and isn't on. A pager at the bottom reads Showing 1 to 6 of 9, Page 1 of 2."
+  caption="Three of the labels, with the pager. Names are hidden, so some notes look shorter than yours will."
+  narrow
+/>
+
+| Label | The note says | What it means |
+|-------|---------------|---------------|
+| **Ready** | "Joins" and the people already there, or "No staff yet" | This kaimahi will be added to the <Term path="serviceEpisode" /> |
+| **New primary** | "Will replace" a name "as primary" | This kaimahi will become primary, replacing that person as primary |
+| **Make primary** | "Already assigned. Will become primary" | They are already on it. They will become primary |
+| **No change** | "Already assigned, nothing to change" | Nothing will change on this row |
+| **Skipped** | The first name, then "isn't on" and the service name | This row will not be saved, because that person is not on that service |
+
+<details>
+<summary>More detail</summary>
+
+For **Same kaimahi for all**, each ticked row appears before you save. A row shows
+the person's name and reference number, then the service name, a note, and a small
+label on the right.
+
+- The line above the list counts the **No change** and **Skipped** rows, for example "· 2 skipped".
+- Before you pick anyone, the notes show who is on each <Term path="serviceEpisode" /> now.
+- The list shows 6 rows at a time. Use **Previous** and **Next** under it for more.
+
+</details>
+
+<Callout color="amber" title="After a handover, check who is on it">
+**New primary** says who will stop being primary. It does not say whether that person
+stays assigned as a supporting person. After a handover, open the
+<Term path="serviceEpisode" /> and click **Manage** on the staff card to see who is
+assigned.
+</Callout>
+
+#### Save it
+
+1. Click the button at the bottom that starts with **Assign to**, such as **Assign to 3 care journeys**. If you cannot click it, no row would be saved.
+2. Wait while the button reads **Assigning…**. The results then appear in the window.
+
+### Read the results
+
+The top of the results says either "3 assigned" or "3 assigned, 1 couldn't be".
+
+{/* SCREENSHOT: the results screen with one row under "Couldn't assign" showing its reason in red and the "Not saved" label, and the "Assigned" list below it. Sandbox, neutral test data, no real names. */}
+
+<Screen
+  src="/img/manual/journey/05-assign-results.png"
+  alt="The results in the Assign kaimahi window when everything worked. It reads 1 assigned, Everything was saved. The Assigned list, with 1 in brackets, is open and shows one row with a Saved label. A Done button is at the bottom."
+  caption="The result when everything was saved. The name in the row is hidden."
+  narrow
+/>
+
+One failed row never undoes the others. To fix the ones that failed:
+
+1. Click **Done**. The window closes.
+2. Look at the list. Rows that were saved are no longer ticked. Rows that failed are still ticked.
+3. Read each reason, and fix what it says.
+4. Click **Assign kaimahi** in the bar.
+5. Follow the steps above again for the rows that are still ticked.
+
+If everything worked, a short message also tells you how many were assigned when you click **Done**.
+
+<details>
+<summary>More detail</summary>
+
+| | Everything worked | Some did not |
+|---|---|---|
+| **Assigned** list (number in brackets) | Open. Each person shows **Saved**. A row that became primary shows "primary" after the name. | Closed. Click it to see the rows that did save. |
+| **Couldn't assign** list | — | Listed straight away. Each row shows its reason in red and the label **Not saved**. |
+
+</details>
+
+**What the results say**
+
+<details>
+<summary>Show messages</summary>
+
+| Message | When |
+|---|---|
+| "Everything was saved." | Everything worked |
+| "The ones that worked are saved. The rest are still ticked in the list so you can fix them and try again." | Some did not |
+
+</details>
+
+#### What the reasons mean
+
+These are the reasons the screen can show, word for word.
+
+<details>
+<summary>Show messages</summary>
+
+| The screen says | What to do |
+|-----------------|------------|
+| "This care journey has no start date. Add one on the care journey, then try again." | Open the <Term path="serviceEpisode" /> from its name and add a start date. Then try again. |
+| "This care journey couldn't be found. It may have been removed." | If you think it should be there, ask your administrator. |
+| "That kaimahi couldn't be found. They may have been removed from the service." | Choose a different kaimahi, or ask your administrator. |
+| "That kaimahi isn't on this care journey's service." | Choose a kaimahi who is on that service. |
+| "That kaimahi is no longer active on this service." | Choose a different kaimahi, or ask your administrator. |
+| "Only a manager of this service can assign kaimahi." | Ask a manager of that service to do it. |
+| "Something was missing from what we sent. Try again." | Try again. |
+| "Something went wrong. Try again." | Try again. |
+
+</details>
+
+Sometimes the reason is a message that is not in this table. It is the system's
+own message. Tell your administrator exactly what it says.
+
 ## If it does not look like this
 
-- **There is no Manage button** — you do not have permission to change staff on
-  this service. That is a question for your administrator, not a fault.
-- **The person you want is not in the list** — they may not be set up for this
-  service. Your administrator can check their positions.
-- **You cannot remove somebody** — they are either the only person assigned, or
-  they are Primary. Assign someone else, or move Primary first.
+| What you see | Likely reason | Who to ask |
+|---|---|---|
+| There is no **Manage** button | You do not have permission to change staff on this service. This is not a fault. | Your administrator |
+| The person you want is not in the list | They may not be set up for this service. | Your administrator, to check their positions |
+| You cannot remove somebody | They are the only person assigned, or they are Primary. Assign someone else, or move Primary first. | — |
+| There are no tick boxes | You may be a <Term path="caseWorker" />, or not a manager on any service. Being a supervisor is not enough. You may be on a list of closed <Term path="serviceEpisode" plural />, or your system may not have this new feature yet. | Your administrator, if you expected tick boxes |
+| A tick box is greyed out | You are not a manager of that row's service. Hover over the box to see which. | Your administrator, if you should be |
+| The bar is not there | Nothing is ticked. It appears when you tick the first row. | — |
+| No more rows will tick | You have reached 100. Assign these first, then tick more. | — |
+| Your ticks have gone | You probably switched to another tab above the list, or came back in a different browser tab. Tick them again. | — |
+| A row says "Skipped" | That person is not on that row's service. Pick someone who is. | Your administrator |
+| Clicking a row ticks it instead of opening it | Something is already ticked. Click the person's name to open the <Term path="serviceEpisode" />. | — |
 
 ## What next
 

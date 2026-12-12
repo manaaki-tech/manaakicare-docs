@@ -1,0 +1,173 @@
+---
+title: Registering a PO case
+description: "How to register a Police case from an email on the New PO case page: service, PO number, source, dates, incident types and the people named in it."
+keywords:
+  [
+    virtual client, PO case, PO number, Police, Police email, register case, register PO case, new PO case, + PO case, choose service, case worker, incident type, several incident types, source, date received, family harm, kaimahi,
+  ]
+---
+
+import Callout from '@site/src/components/Callout';
+
+# Registering a PO case
+
+**By the end of this page** you will have registered a Police case from an
+email. Adding each person named in it is on
+[Adding a person to a PO case](/manual/case-worker/virtual-clients-add-a-person).
+
+## Before you start
+
+Have the Police email open. You will copy from it the **PO number** and the
+**date** the email was received. For each person you will also need their
+**Police person number**, **role**, and any **date of birth**, **gender** and
+**address** the email gives.
+
+To find out first whether the service already knows an address on the Police
+list, see [Check an address from the Police list](/manual/case-worker/virtual-clients-list-and-address-check#check-an-address).
+
+## Open the New PO case page
+
+1. Click **Virtual Clients** in the left-hand menu.
+2. Click **+ PO case** at the top right of the screen. On a narrow screen the
+   button shows only the **+**.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/09-virtual-clients-list-address-check.png"
+  alt="The Virtual Clients page with the Virtual Clients item in the left-hand menu and the button for a new PO case at the top right."
+  caption="Start from the left menu, then press + PO case at the top right."
+/>
+
+A new page opens. It is a full page, not a pop-up window, called **New PO case**. It says: "Copy the details from the
+Police email, then add each person named in it."
+
+## Case details
+
+3. If you see a **Service** question, click the service this case belongs to.
+4. Check the **<Term path="caseWorker" /> (optional)** list. It starts with your
+   own name.
+5. In **PO number**, type the number from the email, for example PO123456.
+6. Check **Source**. It starts on the Police source. If you choose **Other**, a
+   box asks you to name the source.
+7. In **Date received**, check the date. It starts on today. Change it if the
+   email arrived earlier.
+8. If the email gives it, fill in **Incident date**. This is optional.
+9. If you know it, choose an **Incident type**. This is optional. You can choose
+   more than one. If you choose **Other**, a box asks you to describe it.
+10. Click **Done** to close the section.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/02-register-case-details.png"
+  alt="The Case details section of the New PO case page. Police is chosen as the service, the staff list below it shows the user's own name, and two incident types are picked."
+  caption="The fields marked with a star are required. Incident date and Incident type are optional."
+/>
+
+<details>
+<summary>More detail</summary>
+
+| Field | Good to know |
+| --- | --- |
+| **Service** | Only asked if you work in more than one service that uses virtual clients. Nothing is chosen to start, and it says "Choose one". If you work in only one, its name shows as plain text. Once people are on the case you cannot change it. The page says: "Remove the people on this case to change the service". |
+| **<Term path="caseWorker" />** | Appears once a service is chosen. Lists **No <Term path="caseWorker" />**, then that service's staff. Starts on your name if you are on that staff. If not, it starts on **No <Term path="caseWorker" />**. Changing the service resets it. The page says: "Assigned to new virtual clients on this case. Existing ones keep theirs." |
+| **PO number** | Must be new for your service. Capitals are ignored: po123456 and PO123456 are the same number. |
+| **Source** and **Incident type** | They now list every option. Before, new ones were sometimes missing. If one you expect is still missing, ask your administrator. |
+| **Incident type** | The box says "Search incident types…" until you choose. Type to narrow the list. Each pick shows as a small tag. Click the **x** on a tag to remove it. To add another, use the box under the tags: "Add another incident type…". It lists only types you have not picked. In the summary and on the case page, each type shows on its own. |
+| **Done** | Does not save anything. It folds the section into a short summary. Use **Edit** on that summary to open it again. |
+
+**Done** stays greyed out until you have typed a PO number and chosen a service.
+A hint under it says what is missing: "Enter a PO number to finish this section."
+or "Choose a service to finish this section."
+
+</details>
+
+## People on this case
+
+Now add each person named in the email, one at a time. The steps are in
+[Adding a person to a PO case](/manual/case-worker/virtual-clients-add-a-person).
+
+<details>
+<summary>More detail</summary>
+
+You can register a case with nobody on it and add people later. The checklist
+on the right calls the people step optional.
+
+</details>
+
+## Register the case
+
+11. Look at the checklist on the right. It is headed **Before you register**, and
+    changes to **Ready to register** when you can go ahead.
+12. Click **Register case**.
+
+<Screen
+  src="/img/manual/virtual-clients/register-and-add-people/03-ready-to-register.png"
+  alt="The New PO case page with two people added and the checklist showing Ready to register."
+  caption="Nothing is saved until you press Register case."
+/>
+
+After you click, the button reads **Registering...**. Then a message says **PO
+case registered** and the case page opens.
+
+<details>
+<summary>More detail</summary>
+
+The button is only available when there is a PO number and no half-finished
+person. If a person is still being added, the checklist tells you to add them to
+the case or clear them.
+
+If the message starts "PO case registered, but", the case itself is saved. See
+[Messages you might see](#messages-you-might-see).
+
+</details>
+
+## Messages you might see
+
+Quoted as the app shows them. Other messages sit beside their step.
+
+### If the screen shows an error
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What to do |
+| --- | --- |
+| Enter the PO number | Type the PO number from the email. |
+| Choose the source | Pick a source. |
+| Enter the date received | Fill in **Date received**. |
+| Date received cannot be in the future | Use today or an earlier date. |
+| Incident date cannot be in the future | Use today or an earlier date. |
+| Date received must be on or after the incident date | Check both dates against the email. |
+| Name the source, since Other is chosen | Type the source in the box that appeared. |
+| Describe the incident type, since Other is chosen | Type a short description in the box that appeared. |
+
+</details>
+
+### After you click Register case
+
+<details>
+<summary>Show messages</summary>
+
+| Message | What it means |
+| --- | --- |
+| **PO case registered** | The case is saved and the case page opens. |
+| "PO case registered, but" and a Police number, then "was not added. Add them from the case page." | One person could not be saved. The case itself is saved. Add that person again: see [Adding a person to a PO case](/manual/case-worker/virtual-clients-add-a-person). |
+| "PO case registered, but no" … "Assign one from the virtual client page." | You chose a <Term path="caseWorker" /> but they could not be assigned to a new virtual client. The case itself is saved. If you left the list on **No <Term path="caseWorker" />**, there is no such message. |
+
+</details>
+
+## If your screen does not match this page
+
+| What you see | Likely reason | Who to ask |
+|---|---|---|
+| No question asking you to choose a service | Normal if you work in only one service that uses this feature. Its name shows as plain text | — |
+| No <Term path="caseWorker" /> list | It only appears once a service is chosen. Choose the service first | — |
+| The <Term path="caseWorker" /> list starts on **No <Term path="caseWorker" />**, not your name | You are probably not on the staff of the service you chose. This is only a start. Choose someone, or leave it | — |
+| An incident type or source you expect is not listed | Every option should now show | Your administrator, to ask whether it has been added |
+| No **+ PO case** button on the **PO Cases** tab | You are not allowed to register PO cases in that service | Your administrator, if you think you should |
+| "A PO case with this number already exists" | Another case in your service already uses that PO number. Search the **PO Cases** tab to find it | — |
+| Something else looks different | | Your administrator. Tell them what you see. Do not guess which button to press |
+
+## What next
+
+- [Adding a person to a PO case](/manual/case-worker/virtual-clients-add-a-person)
+- [Notes and follow-ups](/manual/case-worker/virtual-clients-notes-and-follow-ups)
+  — writing up what you did and keeping track of what is due

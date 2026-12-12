@@ -44,7 +44,9 @@ Here is the same page with each part numbered.
    enquiry. Underneath it is a row of counts: days active, activities logged,
    staff assigned, and tasks outstanding.
 2. **<Term path="serviceEpisode" />** — the reference number, the service, and
-   when it started. The **Actions** button here is how you pause or end the work.
+   when it started. To pause or end the work, use **Record actions**, at the top
+   right of the page. (Older screens show an **Actions** button on this card
+   instead.)
 3. **<Term path="caseWorker" plural /> assigned** — who is walking alongside them. **Manage** is how you
    change it.
 4. **Service data** — the extra questions this particular service asks. The
@@ -89,18 +91,16 @@ Click **Edit** to fill them in. They save as you go.
 If someone is temporarily out of contact — in hospital, away, or you simply
 cannot reach them — you can put the work on hold rather than closing it.
 
-<Screen
-  src="/img/manual/journey/04-actions-menu.png"
-  alt="The actions menu open, showing put on hold and exit options"
-  caption="Put on Hold keeps the record open. The other option ends it. They are not the same, and only one is easy to undo."
-  narrow
-/>
+Choose **Record actions**, at the top right of the page, then **Put on hold**. A
+message reads **<Term path="serviceEpisode" /> placed on hold**.
+
+{/* SCREENSHOT: the Record actions menu open on a care journey's Overview tab, showing "Put on hold" and "Exit care journey…". Replaces journey/04-actions-menu.png, which shows the old Actions button on the care journey card. */}
 
 <Callout color="amber" title="On hold is not closed">
-Use **Put on Hold** when you expect to pick the work back up. It can be undone —
-a **Resume** option brings the work back to active.
+Use **Put on hold** when you expect to pick the work back up. It can be undone —
+while the work is on hold, **Record actions** offers **Resume <Term path="serviceEpisode" />**, which brings it back to active.
 
-Use the option that ends the work — **Exit <Term path="serviceEpisode" />** — only when it has genuinely finished. That one
+Use the option that ends the work — **Exit <Term path="serviceEpisode" />…** — only when it has genuinely finished. That one
 cannot be undone. See [finishing up](/manual/case-worker/finishing-up).
 </Callout>
 
@@ -108,6 +108,10 @@ cannot be undone. See [finishing up](/manual/case-worker/finishing-up).
 
 - **There is no Manage button** — changing who is assigned needs permission you
   probably do not have. That is normal. Ask a supervisor.
+- **There is no Record actions button** — the <Term path="serviceEpisode" /> is
+  not active or on hold. For example, it has been closed or has not started yet.
+- **Record actions is there, but there is no Exit item** — an exit request is
+  waiting for a manager to decide.
 - **The service data card is not there** — that service has no extra questions.
 - **The banner still says the service has not started** — nobody has clicked
   **Start working with...** yet. Until they do, the deadline clock is not

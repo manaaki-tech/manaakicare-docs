@@ -7,12 +7,19 @@ interface TermProps {
 	path: string;
 	/** If true, use the plural form (after the | separator) */
 	plural?: boolean;
+	/** If true, lower-case each word (acronyms stay), as the app does mid-sentence */
+	lower?: boolean;
 }
 
-export default function Term({ path, plural = false }: TermProps) {
+export default function Term({ path, plural = false, lower = false }: TermProps) {
 	const { t } = useTerminology();
 	const raw = t[path] ?? defaultTerminology[path] ?? path;
 	const parts = raw.split('|');
 	const value = plural && parts.length > 1 ? parts[1] : parts[0];
-	return <span>{value}</span>;
+	if (!lower) return <span>{value}</span>;
+	const lowered = value
+		.split(' ')
+		.map((w) => (w.slice(1) === w.slice(1).toLowerCase() ? w.charAt(0).toLowerCase() + w.slice(1) : w))
+		.join(' ');
+	return <span>{lowered}</span>;
 }

@@ -84,7 +84,7 @@ another.
 6. When the <Term path="serviceEpisode" /> ends in the normal way, the virtual client becomes **Closed**.
 
 If the person does not go on to work with the service, their involvement in each
-PO case is closed instead (see [Closing and fixing](/manual/case-worker/virtual-clients-closing-and-fixing)).
+PO case is closed instead (see [Closing one person on a PO case](/manual/case-worker/virtual-clients-close-a-person)).
 
 ```mermaid
 flowchart TB
@@ -161,7 +161,7 @@ moves that one person, on that one PO case, to the right virtual client.
 - Until the person is in a care journey, you can relink them again to undo it. It is refused once the person is in a care journey, or once any of their notes have been copied to one.
 
 There is no way to merge two virtual clients in one step. If one person was set up
-twice, relink each PO case one at a time. See [Closing and fixing](/manual/case-worker/virtual-clients-closing-and-fixing).
+twice, relink each PO case one at a time. See [Fixing a wrong link](/manual/case-worker/virtual-clients-fix-a-wrong-link).
 
 ## What carries over at consent
 
@@ -188,28 +188,30 @@ tell your administrator. There is no button to retry.
 Seeing **Virtual Clients** depends on being **staff on a service that uses
 virtual clients**, not on your role. Beyond that, some actions depend on your position.
 
-| Action | Case worker | Intake officer | Supervisor or manager |
-|--------|-------------|----------------|-----------------------|
-| Register a PO case, add people, write notes | Yes, if staff on the service | Yes, if staff on the service | Yes |
-| Edit a note | Only their own | Only their own | Any note |
-| Delete a note | No | No | Yes |
-| Delete a PO case (only when nobody is on it) | No | No | Yes |
-| Link a virtual client in **New Entry** | No, as case workers cannot open New Entry | Yes | Yes |
-| Accept the <Term path="referral" /> (consent) | No | Gap | Yes (manager) |
-| Relink a person | Only if assigned to the person's current virtual client | Gap | Yes |
-| Request closure by approval | Only if assigned to the person | Gap | Yes |
-| Close directly | Only if their position is allowed | Only if their position is allowed | Usually yes |
-| Withdraw a closure request | Only if they made it | Only if they made it | Yes |
-| Approve or reject a closure | Only if their position is on the service's approver list | Only if their position is on the service's approver list | Usually yes |
+The table shows how most services work. Your service can change the answers
+marked \*, so your screen may differ. If it does, ask your administrator.
 
-Who may close directly or approve can differ from one service to another. The
-usual answer is supervisor and manager. If it needs to change, ask your
-administrator. A change can take up to 24 hours to apply.
+| Action | Case worker | Supervisor or manager |
+|--------|-------------|-----------------------|
+| Register a PO case, add people, write notes | Yes\* | Yes\* |
+| Edit a note | Only their own\* | Only their own\* |
+| Delete a note | No\* | Yes\* |
+| Delete a PO case (only when nobody is on it) | No\* | Yes\* |
+| Link a virtual client in **New Entry** | No, as case workers cannot open New Entry | Yes |
+| Accept the <Term path="referral" /> (consent) | No | Yes (manager) |
+| Relink a person | Only if assigned to the person's current virtual client\* | Yes\* |
+| Request closure by approval | Only if assigned to the person\* | Yes\* |
+| Close directly | No\* | Managers only\* |
+| Withdraw a closure request | Only if they made it\* | Yes\* |
+| Approve or reject a closure | No\* | Managers only\* |
 
-**Gaps.** The source material does not say who can assign or remove case workers,
-who can edit a PO case's details, who can edit a person's Police number, or
-whether an intake officer can request closure or relink. Check these on your own
-screen. New Entry access for virtual clients is also unverified for case workers.
+Closing directly and approving closures go together: whoever can do one can do
+the other. A change can take up to 24 hours to apply.
+
+**Gaps.** This page does not yet say who can assign or remove case workers,
+who can edit a PO case's details, or who can edit a person's Police number.
+Check these on your own screen. New Entry access for virtual clients is also
+unverified for case workers.
 
 ## Which services use virtual clients
 
@@ -217,7 +219,7 @@ Only some services use virtual clients. If you think yours should, ask your
 administrator. Two things can differ from one service to another or from one
 organisation to another:
 
-- **Who may close a person without approval.** Usually supervisors and managers.
+- **Who may close a person without approval, and approve closures.** Managers only, unless your service has changed it.
 - **The closure reasons** shown in the closing dialog. These belong to your organisation.
 
 ## Known limits
@@ -232,9 +234,13 @@ organisation to another:
 
 ## Where to go next
 
-- [Registering a PO case and adding people](/manual/case-worker/virtual-clients-register-and-add-people)
+- [The Virtual Clients list and address check](/manual/case-worker/virtual-clients-list-and-address-check)
+- [Registering a PO case](/manual/case-worker/virtual-clients-register-a-po-case)
+- [Adding a person to a PO case](/manual/case-worker/virtual-clients-add-a-person)
 - [Notes and follow-ups](/manual/case-worker/virtual-clients-notes-and-follow-ups)
-- [Closing and fixing mistakes](/manual/case-worker/virtual-clients-closing-and-fixing)
+- [Closing a virtual client](/manual/case-worker/virtual-clients-close-a-virtual-client)
+- [Closing one person on a PO case](/manual/case-worker/virtual-clients-close-a-person)
+- [Fixing a wrong link](/manual/case-worker/virtual-clients-fix-a-wrong-link)
 - [Linking a virtual client to a referral](/manual/intake-officer/linking-a-virtual-client)
 - [Closures and consent for supervisors](/manual/supervisor/virtual-clients-closures-and-consent)
 - [How the work flows](/how-the-work-flows)

@@ -83,9 +83,13 @@ const sidebars: SidebarsConfig = {
                   label: 'What is a virtual client?',
                   href: '/virtual-clients/overview',
                 },
-                'manual/case-worker/virtual-clients-register-and-add-people',
+                'manual/case-worker/virtual-clients-list-and-address-check',
+                'manual/case-worker/virtual-clients-register-a-po-case',
+                'manual/case-worker/virtual-clients-add-a-person',
                 'manual/case-worker/virtual-clients-notes-and-follow-ups',
-                'manual/case-worker/virtual-clients-closing-and-fixing',
+                'manual/case-worker/virtual-clients-close-a-virtual-client',
+                'manual/case-worker/virtual-clients-close-a-person',
+                'manual/case-worker/virtual-clients-fix-a-wrong-link',
               ],
             },
             'manual/case-worker/dashboard',
@@ -234,6 +238,7 @@ const sidebars: SidebarsConfig = {
       // Newest first. This array is explicit, so order here is what renders —
       // the sidebar_position in each page's frontmatter does not affect it.
       items: [
+        'releases/2026-12-09-december-release',
         'releases/2026-11-09-virtual-clients',
         'releases/2026-11-09-cultural-identity-per-person',
         'releases/2026-11-09-funder-reporting',

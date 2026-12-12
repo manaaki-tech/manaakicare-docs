@@ -27,10 +27,10 @@ From top to bottom, the dashboard shows:
 1. **Three cards** - <Term path="serviceEpisode" plural /> awaiting commencement, high priority <Term path="referral" plural />, and active <Term path="serviceEpisode" plural />. Select a card to open a list beneath it.
 2. **A summary line** - **Pending Requests**, **Activities This Month** and **Referrals This Month**.
 3. **Pending Referral Requests** - incoming <Term path="referral" plural /> to accept or reject.
-4. **Pending Exit Approvals** - requests to close a <Term path="serviceEpisode" />.
+4. **Pending exit approvals** - requests to close a <Term path="serviceEpisode" />, and, for some people, requests to close a virtual client.
 5. **Pending Safety Alert Confirmations** and **Safety Alert Access Requests** - shown only when something is waiting for you.
 6. **Activities Needing Follow-up** - follow-ups that are due.
-7. **Pending Closure Requests** and **Virtual client follow-ups** - at the very bottom, and only for some people. See [below](#pending-closure-requests-and-virtual-client-follow-ups).
+7. **Virtual client follow-ups** - at the very bottom, and only for some people. See [below](#virtual-client-follow-ups).
 
 The page title is **Team Overview**. If you work in only one service, the title is that service's name. The line under it reads *"Monitor team workload, <Term path="referral" plural /> waiting to be sent, and <Term path="serviceUser" /> outcomes."*
 
@@ -46,7 +46,7 @@ If you work in more than one service, you see two tabs, **Overview** and **Servi
 Until you pick a service on the **Services** tab, the page says **Select a service** and asks you to choose one from the dropdown.
 
 <Callout color="teal" title="Where is everything else?">
-The **Services** tab does not show **Pending Exit Approvals**, the safety alert tables or **Activities Needing Follow-up**. Look on the **Overview** tab for those.
+The **Services** tab does not show **Pending exit approvals**, the safety alert tables or **Activities Needing Follow-up**. Look on the **Overview** tab for those.
 </Callout>
 
 ---
@@ -178,40 +178,48 @@ When there are no pending requests, the table shrinks to its heading and **(0 en
 
 ---
 
-## Pending Exit Approvals {#pending-exit-approvals}
+## Pending exit approvals {#pending-exit-approvals}
 
 <Screen
   src="/img/releases/2026-09-12-exit-approval/04-pending-exit-approvals.png"
   alt="The Pending Exit Approvals table listing client, service, who submitted the request, the end date, when it was submitted, and Approve and Reject buttons on each row"
 />
 
-On services where closing a <Term path="serviceEpisode" /> needs approval, the requests waiting on you collect here.
+The card is now called **Pending exit approvals**. The picture above shows the older layout, where each row had **Approve** and **Reject** buttons. Each row now has one **Review** button.
+
+The requests waiting on you collect here. The card lists requests to close a <Term path="serviceEpisode" />. If your position can approve virtual client closures, it also lists requests to close a virtual client.
 
 ### Table Columns
 
 | Column | Description |
 |--------|-------------|
-| **Client** | Who the <Term path="serviceEpisode" /> is for |
-| **Service** | The service being exited |
-| **Submitted By** | The staff member asking to close it |
-| **End Date** | The end date they've requested |
-| **Submitted** | When the request was made: **Today**, or a number of days such as **3d ago** |
-| **Actions** | **Approve** and **Reject** |
+| **Client / Virtual client** | For a <Term path="serviceEpisode" />, the person's name. For a virtual client, the address on the PO case, with the virtual client's reference underneath. It says **Address not recorded** if there is none |
+| **For** | For a <Term path="serviceEpisode" />, the name for a <Term path="serviceEpisode" /> with the service name underneath. For a virtual client, the service name. When more than one person is on the PO case, a line such as **2 people on PO case** and the case reference |
+| **Requested by** | The staff member asking to close it |
+| **Reason** | For a virtual client, the closure reason, with any other reason they wrote. **Different reasons** if the people on one PO case have different reasons. For a <Term path="serviceEpisode" />, a dash |
+| **End date** | The end date they have requested |
+| **Requested** | The date the request was made |
+| (no heading) | The **Review** button |
+
+Virtual client requests you can approve are grouped, one row for each PO case. A request you cannot approve is a row of its own, with no **Review** button. Selecting that row does nothing.
 
 ### What You Can Do
 
-- **Approve** straight from the row, without opening anything
-- Select a row to open **Exit Request Review** and read the full request first. It shows the client, service, reference, requested end date, when it was submitted, who submitted it and the assigned approver. Then **Approve** or **Reject** from there
-- **View Care Journey** in that dialog opens the full record if you need more context
-- **Reject** requires a reason. It's recorded on the <Term path="serviceEpisode" />'s <Term path="activity" /> timeline as an **Exit Rejected** entry — but nobody is notified, and nothing points the requester to it, so message them as well
-
-Clicking **Reject** on a row opens the same dialog with the rejection form already showing. Type the reason, then click **Confirm Rejection**.
+- Select **Review** on a <Term path="serviceEpisode" /> row, or select the row itself, to open **Review exit request**
+- That window shows who asked, when, the end date and the approver, or **Not chosen**. It also shows the person's name, the <Term path="serviceEpisode" /> reference and the service
+- Select the person's name at the top of that window to open the full record if you need more context
+- **Approve** closes the <Term path="serviceEpisode" /> straight away
+- **Reject** asks **Why is it rejected?** You must type a reason. Without one, the screen says **Say why it is rejected.** Then select **Reject request**. **Back** returns without rejecting
+- While you are only reading, a click outside the window closes it. Once you have started to reject, a click outside does nothing, so you do not lose what you typed
+- A rejection is recorded on the <Term path="serviceEpisode" />'s <Term path="activity" /> timeline as an **Exit Rejected** entry. If you want them to know sooner, message them as well
 
 Approving closes the <Term path="serviceEpisode" /> using the details in the request. Rejecting leaves it open so the work can be finished and resubmitted.
 
+For a virtual client row, **Review** opens the closure review. The steps are in [Virtual clients: closures, accepting a referral and consent](/manual/supervisor/virtual-clients-closures-and-consent).
+
 ### When nothing is waiting
 
-The table shrinks to its heading and **(0 entries)**: **Pending Exit Approvals (0 entries)**.
+The table shrinks to its heading and **(0 entries)**: **Pending exit approvals (0 entries)**.
 
 See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval) for the full workflow, including what the person requesting the exit sees.
 
@@ -281,26 +289,11 @@ When nothing is due, the table is hidden and you see only the heading with **(0 
 
 ---
 
-## Pending Closure Requests and Virtual client follow-ups {#pending-closure-requests-and-virtual-client-follow-ups}
+## Virtual client follow-ups {#virtual-client-follow-ups}
 
-These two tables sit at the very bottom of the dashboard. They only appear for some people.
+This table sits at the very bottom of the dashboard. It only appears for some people.
 
-### Pending Closure Requests
-
-This table appears only if your position is allowed to approve closures directly in a service that uses virtual clients.
-
-| Column | Description |
-|--------|-------------|
-| **PO Case** | The case reference, with the person number underneath |
-| **Virtual Client** | The virtual client's reference |
-| **Requested By** | Who asked, and when |
-| **Reason** | The closure reason, with any other reason they wrote |
-| **End Date** | The requested end date |
-| **Status** | **Pending**, **Approved**, **Rejected** or **Withdrawn** |
-
-Rows you can approve have a **Review** button. Selecting a row opens the same review. Rows you cannot approve do nothing when selected. When nothing is waiting, the table shows **Pending Closure Requests (0 entries)**.
-
-### Virtual client follow-ups
+Requests to close a virtual client are no longer in a table of their own. They are in **Pending exit approvals**, above.
 
 This table appears only if one of your services uses virtual clients. It lists your own pending follow-ups on virtual client notes.
 
@@ -390,7 +383,7 @@ Supervisors and managers have different data scopes:
 1. **Start of Day**
    - Check the **Pending Requests** number under the cards for new <Term path="referral" /> requests
    - Accept or reject requests in **Pending Referral Requests**
-   - Check **Pending Exit Approvals** and, if shown, the safety alert tables
+   - Check **Pending exit approvals** and, if shown, the safety alert tables
 
 2. **Throughout the Day**
    - Choose a staff member when you accept, so the <Term path="caseWorker" /> is assigned straight away
@@ -438,8 +431,9 @@ Supervisors and managers have different data scopes:
 ### I Cannot See a Table
 
 - **Pending Safety Alert Confirmations** and **Safety Alert Access Requests** only appear when something is waiting for you
-- **Pending Closure Requests** and **Virtual client follow-ups** only appear for some people, as described above
-- On the **Services** tab, only the cards, the summary line and **Pending Referral Requests** are shown, plus the two tables at the bottom if they apply to you
+- **Virtual client follow-ups** only appears for some people, as described above
+- Virtual client closure requests, if your position can approve them, are in **Pending exit approvals**
+- On the **Services** tab, only the cards, the summary line and **Pending Referral Requests** are shown, plus the table at the bottom if it applies to you
 
 ### Data Not Updating
 

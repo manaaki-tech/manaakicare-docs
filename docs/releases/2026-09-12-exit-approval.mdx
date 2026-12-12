@@ -1,6 +1,6 @@
 ---
 title: Manager approval for Care Journey exits
-sidebar_label: Exit approval
+sidebar_label: Exit approval (partly replaced)
 description: Closing a care journey can now go to a manager for approval first, depending on how your organisation has set up the service.
 sidebar_position: 0
 helpId: release-2026-09-12-exit-approval
@@ -13,6 +13,19 @@ import Screen from '@site/src/components/Screen';
 # Manager approval for <Term path="serviceEpisode" /> exits
 
 *12 September 2026*
+
+<Callout color="amber" title="Part of this page has been replaced">
+Replaced in the [December 2026 release](/releases/2026-12-09-december-release).
+
+The **Actions** menu on the <Term path="serviceEpisode" />'s Overview tab is gone.
+Start from **Record actions** there, then **Exit <Term path="serviceEpisode" />…**.
+The exit dialog also moved to two columns, with the questions on the left and
+**What happens next** on the right, and the button that sends a request now reads
+**Request approval**. On the <Term path="dashboard" />, each pending request has one **Review**
+button, and the window it opens has been redesigned. Two things still hold: each
+service decides who may exit without approval, and only an approved request
+closes the <Term path="serviceEpisode" />.
+</Callout>
 
 Closing a <Term path="serviceEpisode" /> can now go to a manager for approval
 before it takes effect. Instead of completing straight away, you submit an exit
@@ -28,14 +41,14 @@ to request approval to close a <Term path="serviceEpisode" /> on that service.
 
 ## Which version you get
 
-You still start the same way — the **Actions** menu on the
-<Term path="serviceEpisode" />'s Overview tab, then **Exit <Term path="serviceEpisode" />**.
+You start from the **Record actions** button on the
+<Term path="serviceEpisode" />'s Overview tab, then **Exit <Term path="serviceEpisode" />…**.
 What opens depends on your position *in that particular service*:
 
 | If your position | The dialog is titled | What you can do |
 |--------|----------------------|-----------------|
-| Isn't on the service's list | **Request <Term path="serviceEpisode" /> Exit** | Fill in the details and send them to a manager |
-| Is on the service's list | **Exit <Term path="serviceEpisode" />** | Choose: complete it now, or send it to another manager |
+| Isn't on the service's list | **Request <Term path="serviceEpisode" lower /> exit** | Fill in the details and send them to a manager |
+| Is on the service's list | **Exit <Term path="serviceEpisode" lower />** | Choose: complete it now, or send it to another manager |
 
 The list belongs to the **service contract**, not to you and not to your
 organisation as a whole. Two consequences worth knowing: the same person can
@@ -44,27 +57,22 @@ the same service can have different rules.
 
 ## Requesting an exit
 
-<Screen
-  src="/img/releases/2026-09-12-exit-approval/01-request-exit-dialog.png"
-  alt="The Request Care Journey Exit dialog, with Closure Reason, End Date, Select Approver, Exit Summary with a character counter, Return options discussed and Follow-up required checkboxes, and a Submit for Approval button"
-  caption="The familiar exit fields, plus one new required field — Select Approver — and a Submit for Approval button in place of Complete."
-  narrow
-/>
+{/* SCREENSHOT: the "Request care journey exit" dialog in its two-column layout. Left: numbered questions, including "Who should approve?". Right: "What happens next" and the "Request approval" button. Replaces 01-request-exit-dialog.png, which shows the old single-column dialog. */}
 
-The fields you already know are unchanged: **Closure Reason**, **End Date**,
-**Please specify** when the reason is "Other", the required **Exit Summary**
-with its ten-character minimum, **Return options discussed**, and
-**Follow-up required** with a date.
+The questions are the ones you already know, now worded as questions:
 
-What's new is **Select Approver**, which is required. Pick the manager who
-should review this exit:
+- **Why and when is the <Term path="serviceEpisode" /> ending?** is the reason,
+  with the end date beside it.
+- A box that reads **Say what the reason is** appears when the reason is "Other".
+- **Summarise the <Term path="serviceEpisode" />** is required, with a
+  ten-character minimum.
+- **Return options discussed** and **Follow-up required** sit under **Which apply?**.
+  Follow-up needs a date.
 
-<Screen
-  src="/img/releases/2026-09-12-exit-approval/02-select-approver.png"
-  alt="The Select Approver dropdown open, listing managers available to approve the exit"
-  caption="Only managers set up to approve exits for this service appear here."
-  narrow
-/>
+What's new is **Who should approve?**, which is required. Pick the manager who
+should review this exit from the box that reads **Select a manager**.
+
+{/* SCREENSHOT: the "Who should approve?" box open, listing the managers who can approve for this service (names painted out). Replaces 02-select-approver.png, which shows the old dialog. */}
 
 You can't pick yourself, so if you're the only person on the service who could
 approve it, you won't appear in your own list.
@@ -77,7 +85,8 @@ approver, and there's no way to bypass it — so you won't be able to close that
 service. Ask your administrator rather than working around it.
 </Callout>
 
-Then choose **Submit for Approval**.
+Then choose **Request approval**. The window closes, and a message reads **Exit
+request submitted for approval to** followed by the manager's name.
 
 ## While it's waiting
 
@@ -91,38 +100,41 @@ reviewing it, and the requested end date.
 />
 
 <Callout color="amber" title="You can't change or withdraw a request">
-While a request is pending, **Exit <Term path="serviceEpisode" />** disappears
-from the Actions menu, and there's no way to cancel or edit what you sent. If
+While a request is pending, **Exit <Term path="serviceEpisode" />…** is no longer
+offered under **Record actions**, and there's no way to cancel or edit what you sent. If
 something's wrong with it, ask your approver to reject it — then you can submit
 a corrected one.
 </Callout>
 
 ## Reviewing a request
 
-If you approve exits, pending requests collect in **Pending Exit Approvals** on
+If you approve exits, pending requests collect in **Pending exit approvals** on
 your <Term path="dashboard" />:
 
-<Screen
-  src="/img/releases/2026-09-12-exit-approval/04-pending-exit-approvals.png"
-  alt="The Pending Exit Approvals table listing client, service, who submitted it, the end date, when it was submitted, and Approve and Reject buttons on each row"
-  caption="Approve straight from the row, or select the row to read the full request first."
-/>
+{/* SCREENSHOT: the "Pending exit approvals" table on the dashboard, with one Review button at the end of each row (names painted out). Replaces 04-pending-exit-approvals.png, which shows Approve and Reject buttons on each row and has names in it. */}
 
-Selecting a row opens the full request:
+Each row has one **Review** button. Selecting the row does the same thing. Either
+one opens the request in a window titled **Review exit request**:
 
-<Screen
-  src="/img/releases/2026-09-12-exit-approval/05-exit-request-review.png"
-  alt="The Exit Request Review dialog showing Care Journey Information — client, service and reference — and Request Details including requested end date, when it was submitted, who submitted it and the assigned approver, with View Care Journey, Close, Reject and Approve actions"
-  narrow
-/>
+{/* SCREENSHOT: the "Review exit request" window, showing "The request" with Requested by, Requested on, End date and Approver, and the Approve and Reject buttons on the right (names painted out). Replaces 05-exit-request-review.png, which shows the earlier "Exit Request Review" window. */}
 
-**View Care Journey** opens the full record if you want more context before
-deciding. You can't amend a request — approve it as submitted, or reject it.
+The person's name, the reference number and the service are under the title.
+**The request** lists **Requested by**, **Requested on**, **End date** and
+**Approver**. The panel on the right shows the person's **Name**, the
+<Term path="serviceEpisode" /> reference and the **Service**, with **Approve**
+and **Reject** below.
 
-Approving confirms with **Exit request approved for** the client's name, and
-closes the <Term path="serviceEpisode" /> using exactly what was submitted:
+The person's name under the title is a link. It opens the
+<Term path="serviceEpisode" /> and closes this window, if you want more context
+before deciding. You can't amend a request — approve it as submitted, or reject
+it.
 
-- The end date, closure reason and Exit Summary from the request are written to
+Choosing **Approve** completes the request straight away, with no second step.
+A message reads **Approved.**, then the person's name and that their
+<Term path="serviceEpisode" /> is completed. It closes the
+<Term path="serviceEpisode" /> using exactly what was submitted:
+
+- The end date, closure reason and summary from the request are written to
   the <Term path="serviceEpisode" />
 - Whether it ends as **Completed** or **Closed** follows the closure reason the
   requester chose — it isn't a second decision you make
@@ -132,55 +144,51 @@ closes the <Term path="serviceEpisode" /> using exactly what was submitted:
 
 ### Rejecting
 
-Rejecting needs a reason, which is stored against the <Term path="serviceEpisode" />:
+Rejecting needs a reason, which is stored against the <Term path="serviceEpisode" />.
+Choose **Reject** and the window asks **Why is it rejected?** If you leave the box
+empty, a message reads **Say why it is rejected.**
 
-<Screen
-  src="/img/releases/2026-09-12-exit-approval/06-reject-exit-request.png"
-  alt="The Reject Exit Request panel, reading 'Provide a detailed reason for rejecting this request. This will be shared with the submitting staff member', with a required Rejection Reason box and a Confirm Rejection button"
-  caption="The reason is shared with the staff member, so write something they can act on."
-  narrow
-/>
+{/* SCREENSHOT: the "Review exit request" window after choosing Reject, showing the "Why is it rejected?" question and the "Reject request" and "Back" buttons. Replaces 06-reject-exit-request.png, which shows the earlier reject panel. */}
 
-The placeholder suggests the kind of thing that belongs here — *missing required
-documentation, incomplete assessment*. A rejection puts the
+Choose **Reject request** to confirm, or **Back** to return to the request. A
+message reads **Request rejected.** and says the <Term path="serviceEpisode" />
+stays open. A rejection puts the
 <Term path="serviceEpisode" /> back exactly as it was, **Active** or **On Hold**,
 with no end date or closure reason recorded, so the work can be finished and
 resubmitted.
 
-<Callout color="amber" title="Tell them yourself — the system won't">
-Nobody is notified of a rejection. The person who asked gets no email, no
-alert and no badge; the next time they open the <Term path="serviceEpisode" />
-the amber banner is simply gone. Your reason is written to the timeline as an
-**Exit Rejected** <Term path="activity" />, and nothing points them to it. If
-you reject a request, message the person as well.
+<Callout color="amber" title="If you need them to know sooner">
+Your reason is saved on the <Term path="serviceEpisode" />'s timeline as an
+**Exit Rejected** <Term path="activity" />. If you need the person who asked to
+know sooner, tell them yourself.
 </Callout>
 
-If a request of yours disappears without explanation, that's what happened —
-check the <Term path="serviceEpisode" />'s <Term path="activity" /> list for an
-**Exit Rejected** entry and you'll find the reason there.
+If a request of yours disappears, check the <Term path="serviceEpisode" />'s
+<Term path="activity" /> list for an **Exit Rejected** entry. You'll find the
+reason there.
 
-When there's nothing waiting, the table says so:
+When there's nothing waiting, the table shrinks to its heading and
+**(0 entries)**: **Pending exit approvals (0 entries)**.
 
 <Screen
-  src="/img/releases/2026-09-12-exit-approval/07-no-pending-requests.png"
-  alt="The Pending Exit Approvals table empty, reading 'No pending exit requests — All exit requests have been reviewed'"
+  src="/img/releases/2026-09-12-exit-approval/07-pending-exit-approvals-empty.png"
+  alt="The dashboard heading Pending exit approvals (0 entries), with no table under it."
+  caption="Nothing waiting: only the heading shows."
 />
 
 ## If you can approve your own exits
 
-If your position is on the service's list, an **Approval Mode** section appears
-at the top of the dialog — two tiles you select between, above the closure
-reason:
+If your position is on the service's list, the first question in the dialog is
+**Complete now, or ask for approval?** It has two tiles you select between:
 
-| Tile | What it does |
-|--------|--------------|
-| **Complete now** | *"You will complete this exit immediately with your authority"* — closes the <Term path="serviceEpisode" /> there and then, as before |
-| **Send for approval** | *"This exit will be sent to another manager for approval"* — hands it to a colleague to review |
+| Tile | What it says under it | What it does |
+|--------|--------------|--------------|
+| **Complete now** | *"Straight away, when you send this."* | Closes the <Term path="serviceEpisode" /> there and then, as before |
+| **Send for approval** | *"Another manager reviews it first."* | Hands it to a colleague to review |
 
 **Complete now** is selected for you, so if you do nothing the behaviour is the
 same as it has always been.
 
-Choosing **Send for approval** reveals the same **Select Approver** field, with
-the note *"You are delegating this approval to another manager"*. The button at
-the bottom changes to match: **Complete <Term path="serviceEpisode" />** if
-you're finishing it yourself, **Submit for Approval** if you're delegating.
+Choosing **Send for approval** reveals the same **Who should approve?** question.
+The button on the right changes to match: **Complete <Term path="serviceEpisode" />** if
+you're finishing it yourself, **Request approval** if you're delegating.
