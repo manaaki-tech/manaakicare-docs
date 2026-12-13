@@ -12,12 +12,14 @@ The capture script writes paint-boxes.json next to the images: for each file,
 the boxes [x, y, width, height] it found in the page, in viewport pixels, plus
 the clip offset for cropped shots. This script paints each box (padded by 2px)
 row by row with the most common colour beside it, and writes the results to
-uat-painted/ beside the sources. Nothing is hidden with CSS.
+uat-painted/ beside the sources, compressed with tools/compress_pngs.mjs.
+Nothing is hidden with CSS.
 
     python3 tools/redact_december_uat_screens.py
 """
 import json
 import os
+import subprocess
 import sys
 from collections import Counter
 
@@ -64,6 +66,9 @@ def main():
 			painted += 1
 		pngkit.write(os.path.join(OUT, name), img)
 		print(f'{name}: {painted} box(es) painted')
+	# Compress the painted copies the same way as everything in static/img.
+	repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+	subprocess.run(['node', os.path.join(repo, 'tools', 'compress_pngs.mjs'), OUT], check=True)
 
 
 if __name__ == '__main__':
