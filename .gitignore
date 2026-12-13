@@ -46,3 +46,6 @@ yarn-error.log*
 # Python bytecode from tools/
 __pycache__/
 *.pyc
+
+# Private words for tools/check_screenshots.mjs (names, customer org)
+tools/.screenshot-denylist
