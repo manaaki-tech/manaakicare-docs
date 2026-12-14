@@ -4,7 +4,7 @@ sidebar_label: December release
 description: Assign staff to many care journeys at once, check an address from the Police list, and close a virtual client from the new Record actions button.
 sidebar_position: 0
 helpId: release-2026-12-15-december-release
-keywords: [bulk assign, assign kaimahi, tick boxes, address check, Police list, virtual clients, PO cases, register PO case, new PO case, + PO case, incident types, record actions, close virtual client, closure review, approve closure, reject, pending exit approvals, referral form, virtual client optional, sign in, loading, care journey, kaimahi, kaiawhina, kaiāwhina]
+keywords: [bulk assign, assign kaimahi, tick boxes, address check, Police list, virtual clients, PO cases, register PO case, new PO case, + PO case, incident types, record actions, close virtual client, closure review, approve closure, reject, pending exit approvals, referral form, virtual client optional, sign in, loading, care journey, kaimahi, kaiawhina, kaiāwhina, permissions, another service, other service, notes, incident types, several incident types, other incident type, witness, role, not stated, rows per page, SDQ, document types]
 ---
 
 import Callout from '@site/src/components/Callout';
@@ -28,8 +28,10 @@ administrator when it is due.
 | Give staff to many <Term path="serviceEpisode" plural /> at once | People who are a manager on a service, and system administrators | [Assign kaimahi to many <Term path="serviceEpisode" plural /> at once](/manual/supervisor/moving-work-between-staff#bulk-assign) |
 | Check an address from today's Police list | Services that use virtual clients | [Check an address from the Police list](/manual/case-worker/virtual-clients-list-and-address-check#check-an-address) |
 | A clearer **Virtual Clients** page, a **PO Cases** tab, a simpler page for a new PO case | Services that use virtual clients | [The Virtual Clients list and the PO Cases tab](/manual/case-worker/virtual-clients-list-and-address-check#the-list) |
-| A new **Record actions** button, and **Close virtual client…** | Services that use virtual clients | [Closing a virtual client](/manual/case-worker/virtual-clients-close-a-virtual-client) |
-| A new layout for reviewing a closure request | People who approve closures | [Review a closure request](/manual/supervisor/virtual-clients-closures-and-consent#review-a-closure) |
+| Close a <Term path="virtualClient" lower /> from the new **Record actions** button, and review closure requests in a new layout | Services that use virtual clients. Reviewing is for people who approve closures | [Closing a virtual client](/manual/case-worker/virtual-clients-close-a-virtual-client) and [Review a closure request](/manual/supervisor/virtual-clients-closures-and-consent#review-a-closure) |
+| Work on <Term path="virtualClient" plural lower /> of a service you are not part of | Staff whose organisation gives them this access | [Virtual clients from another service](/manual/case-worker/virtual-clients-notes-and-follow-ups#virtual-clients-from-another-service) |
+| More than one incident type on a <Term path="poCase" lower /> | Services that use virtual clients | [Registering a PO case](/manual/case-worker/virtual-clients-register-a-po-case) |
+| A new role, **Witness**, for people on a <Term path="poCase" lower /> | Services that use virtual clients | [Address, number and role](/manual/case-worker/virtual-clients-add-a-person#address-number-and-role) |
 
 ## Assign staff to many at once
 
@@ -68,10 +70,45 @@ you are reading. The same is true when you review an exit request for a
 <Term path="serviceEpisode" />.
 [Read the steps](/manual/supervisor/virtual-clients-closures-and-consent#review-a-closure)
 
+## Working on another service's virtual clients
+
+You may be able to work on <Term path="virtualClient" plural lower /> and <Term path="poCase" plural lower /> of a service you are not part of.
+It depends on how your organisation is set up.
+
+- On such a <Term path="virtualClient" lower />, you see only the notes you wrote yourself. Notes by other
+  staff are still there. They just do not show for you.
+- Only the person who wrote a note can edit it. Before, managers and
+  supervisors could edit any note.
+- Approving a closure stays with the <Term path="virtualClient" lower />'s own service.
+
+[Read more](/manual/case-worker/virtual-clients-notes-and-follow-ups#virtual-clients-from-another-service)
+
+## More than one incident type on a PO case
+
+On **New PO case**, choose every incident type that applies. If you choose an
+**Other** type, a box opens so you can describe it. On the **PO Cases** list, a
+<Term path="poCase" lower /> with several types shows the first one and a small box such as **+2**.
+Hover over it to see them all.
+[Read the steps](/manual/case-worker/virtual-clients-register-a-po-case)
+
+## A new role: Witness
+
+Under **Role on this case**, the choices are now **Perpetrator**, **Victim**,
+**Mutual Participant** and **Witness**. **Not stated** is no longer offered, in
+**Add person** or **Edit person**. Someone already saved as **Not stated** opens
+in **Edit person** with no role picked. Choose a role to save.
+[Read the steps](/manual/case-worker/virtual-clients-add-a-person#address-number-and-role)
+
 ## Smaller changes
 
-- **Notes on virtual clients.** Only the person who wrote a note can edit it.
-  Before, managers and supervisors could edit any note.
+- **Lists start at 30 rows.** Most lists, such as **Virtual Clients**, **PO
+  Cases** and **In-progress Journeys**, now show 30 rows a page to start. You
+  can still change it under the table. Dashboard tables still start at 10.
+- **Exit requests show what is missing.** If you press send with a question
+  still unanswered, a message appears right under that question.
+- **Uploading to a <Term path="referral" />.** The document type list shows only
+  the types your organisation uses. It now offers the six SDQ document types.
+- **Organisation documents.** The **Templates** page lists each document once.
 - **The <Term path="referral" /> form.** The **Virtual Client (Optional)** card no
   longer shows on a new <Term path="referral" /> in services that don't link
   virtual clients to <Term path="referral" plural />. If a virtual client is
@@ -100,5 +137,8 @@ you are reading. The same is true when you review an exit request for a
   or your system has not been updated yet. Ask your administrator.
 - **No address box or Record actions button.** Your service may not use virtual
   clients, or your system has not been updated yet. Ask your administrator.
+- **You see fewer notes on a <Term path="virtualClient" lower /> than you expect.** It may belong to a
+  service you are not part of, so you see only your own notes. Ask your manager
+  if you need to read the others.
 - **Words look different.** Your organisation may use its own words for care
   journey, case worker and referral. The steps are the same.

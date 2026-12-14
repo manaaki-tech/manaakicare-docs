@@ -60,8 +60,8 @@ Each person you tagged now has their own copy.
 
 ### What each person gets
 
-- The note is stored as one copy per person. The composer says so: "Stored as n
-  copies, one for each person."
+- The note is stored as one copy per person. The reading panel says so: "Stored
+  as n copies, one for each person."
 - If you edit a note later, you change only one person's copy. The **Edit note**
   panel tells you which: "You are editing the copy for P1."
 - You cannot add a note for a person whose involvement in that case is closed.
@@ -83,13 +83,15 @@ Some people you tag may already have started a <Term path="serviceEpisode" />,
 which the screen calls a care journey. Their copy goes on the care journey, not
 on the PO case.
 
-The composer warns you before you save:
+The screen tells you before you save:
 
-- "Saved on the care journey for ..., not on this case"
-- "... is in a care journey. New notes for them are saved there, not on this
-  case."
+- At the bottom of the note form: "Saved on the care journey for ..., not on
+  this case"
+- Above the list of notes: "... is in a care journey. New notes for them are
+  saved there, not on this case."
 
-For these people the form also asks you to say who was present at the visit.
+If the note is for a visit, the form also asks who was present. It says "... is
+in a care journey, so a visit needs who was present."
 
 When someone moves into a care journey, their earlier notes and follow-ups are
 copied onto it too. Each copy keeps its PO number.
@@ -121,13 +123,14 @@ also has a **Notes** section. It shows that person's notes across all their PO
 cases, plus general notes.
 
 1. Type in the **Search notes...** box to search the list.
-2. Use the **By PO case** filter to show one case only. Each case in the list
-   is marked **open** or closed.
+2. Use the **By PO case** filter to show one case only. Each case in that
+   filter shows its status beside its number, for example **open** or
+   **closure requested**.
 3. Choose **General (no PO case)** in that filter to see notes that belong to no
    PO case.
 4. Click a note in the list to read it.
 
-The reading panel shows **Follow-up required** with the date when the note has
+The reading panel shows **Follow-up due** with the date when the note has
 a follow-up. It also shows **Edit**, if you are allowed to use it.
 
 <Screen
@@ -197,18 +200,23 @@ It works a little differently depending on where you are.
 
 - **On your dashboard**, the **Virtual client follow-ups** card has **Resolve**
   and **Cancel** on each row.
-- **On a PO case page**, the **Follow-ups** card has a tick box on each row, not
-  a button. Tick the follow-up, then press **Resolve selected** or **Cancel
-  selected** in the bar that appears. A **Resolve follow-up** window opens.
+- **On a PO case page**, each row in the **Follow-ups** card has a tick box.
+  Click the row itself to open it, and **Resolve** and **Cancel** buttons
+  appear. Or tick the follow-up, then press **Resolve selected** or **Cancel
+  selected** in the bar that appears.
 
-Then:
+Either way, a window opens with the title **Resolve follow-up** or **Cancel
+follow-up**. Then:
 
 1. Press **Resolve** or **Cancel**, or tick the follow-up and press **Resolve
    selected** or **Cancel selected**.
-2. Write the closing note.
-3. Press **Resolve** (or **Cancel**) in the window to finish.
+2. Write the closing note in the **Closing note** box.
+3. Press **Resolve** (or **Cancel follow-up**) in the window to finish.
 
-The closing note must say the right thing:
+To leave without closing the follow-up, press **Go back**. The button that
+finishes the job stays greyed out until you have typed a closing note.
+
+The window tells you what to write:
 
 - For **Resolve**: "Add a closing note saying what was done."
 - For **Cancel**: "Add a closing note saying why it is no longer needed."
@@ -266,7 +274,6 @@ as ...?" before it does anything.
 
 The rules:
 
-- A virtual client has at most one active primary case worker.
 - You cannot remove the last person assigned.
 - You cannot assign anyone to a closed virtual client.
 - Nobody is told. The system sends no notification when someone is assigned
@@ -285,8 +292,6 @@ The rules:
 | Follow-up date is required when follow-up is enabled | **Follow-up required** is on, but there is no date. | Choose a date, or switch the follow-up off. |
 | Follow-up date must be between today and 6 months from now | The date is in the past or too far ahead. | Choose a date within the next 6 months. |
 | Say who was present at the visit | A person you tagged is already in a care journey. | Say who was present. |
-| Add a closing note saying what was done. | You pressed **Resolve** without a closing note. | Write what was done. |
-| Add a closing note saying why it is no longer needed. | You pressed **Cancel** without a closing note. | Write why it is no longer needed. |
 
 ## If your screen does not match this page
 

@@ -57,7 +57,11 @@ the same service can have different rules.
 
 ## Requesting an exit
 
-{/* SCREENSHOT: the "Request care journey exit" dialog in its two-column layout. Left: numbered questions, including "Who should approve?". Right: "What happens next" and the "Request approval" button. Replaces 01-request-exit-dialog.png, which shows the old single-column dialog. */}
+<Screen
+  src="/img/releases/2026-09-12-exit-approval/01-request-exit-dialog.png"
+  alt="The Request care journey exit dialog. On the left are numbered questions, ending with Who should approve?. On the right are What happens next and the Request approval button."
+  caption="Fill in the questions on the left, then press Request approval."
+/>
 
 The questions are the ones you already know, now worded as questions:
 
@@ -72,7 +76,11 @@ The questions are the ones you already know, now worded as questions:
 What's new is **Who should approve?**, which is required. Pick the manager who
 should review this exit from the box that reads **Select a manager**.
 
-{/* SCREENSHOT: the "Who should approve?" box open, listing the managers who can approve for this service (names painted out). Replaces 02-select-approver.png, which shows the old dialog. */}
+<Screen
+  src="/img/releases/2026-09-12-exit-approval/02-select-approver.png"
+  alt="The Who should approve? list open, showing two managers."
+  caption="Only managers who can approve for this service are listed."
+/>
 
 You can't pick yourself, so if you're the only person on the service who could
 approve it, you won't appear in your own list.
@@ -100,9 +108,9 @@ reviewing it, and the requested end date.
 />
 
 <Callout color="amber" title="You can't change or withdraw a request">
-While a request is pending, **Exit <Term path="serviceEpisode" />…** is no longer
-offered under **Record actions**, and there's no way to cancel or edit what you sent. If
-something's wrong with it, ask your approver to reject it — then you can submit
+While a request is pending, the **Record actions** button is hidden, so
+**Exit <Term path="serviceEpisode" />…** is not offered either. There's no way to
+cancel or edit what you sent. If something's wrong with it, ask your approver to reject it — then you can submit
 a corrected one.
 </Callout>
 
@@ -111,12 +119,20 @@ a corrected one.
 If you approve exits, pending requests collect in **Pending exit approvals** on
 your <Term path="dashboard" />:
 
-{/* SCREENSHOT: the "Pending exit approvals" table on the dashboard, with one Review button at the end of each row (names painted out). Replaces 04-pending-exit-approvals.png, which shows Approve and Reject buttons on each row and has names in it. */}
+<Screen
+  src="/img/releases/2026-09-12-exit-approval/04-pending-exit-approvals.png"
+  alt="The Pending exit approvals table with one row and a Review button at the end of it."
+  caption="Each row has one Review button."
+/>
 
 Each row has one **Review** button. Selecting the row does the same thing. Either
 one opens the request in a window titled **Review exit request**:
 
-{/* SCREENSHOT: the "Review exit request" window, showing "The request" with Requested by, Requested on, End date and Approver, and the Approve and Reject buttons on the right (names painted out). Replaces 05-exit-request-review.png, which shows the earlier "Exit Request Review" window. */}
+<Screen
+  src="/img/releases/2026-09-12-exit-approval/05-exit-request-review.png"
+  alt="The Review exit request window, with the request details and the Approve and Reject buttons."
+  caption="Read the request, then approve or reject it."
+/>
 
 The person's name, the reference number and the service are under the title.
 **The request** lists **Requested by**, **Requested on**, **End date** and
@@ -148,7 +164,11 @@ Rejecting needs a reason, which is stored against the <Term path="serviceEpisode
 Choose **Reject** and the window asks **Why is it rejected?** If you leave the box
 empty, a message reads **Say why it is rejected.**
 
-{/* SCREENSHOT: the "Review exit request" window after choosing Reject, showing the "Why is it rejected?" question and the "Reject request" and "Back" buttons. Replaces 06-reject-exit-request.png, which shows the earlier reject panel. */}
+<Screen
+  src="/img/releases/2026-09-12-exit-approval/06-reject-exit-request.png"
+  alt="The Review exit request window after choosing Reject, asking Why is it rejected?, with the Reject request and Back buttons."
+  caption="Write why, then press Reject request. Back returns without rejecting."
+/>
 
 Choose **Reject request** to confirm, or **Back** to return to the request. A
 message reads **Request rejected.** and says the <Term path="serviceEpisode" />

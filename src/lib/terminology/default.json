@@ -7,5 +7,7 @@
 	"caseWorker": "Case Worker|Case Workers",
 	"caseload": "Caseload",
 	"cases": "Cases",
-	"supervisorDashboard": "Supervisor Dashboard"
+	"supervisorDashboard": "Supervisor Dashboard",
+	"virtualClient": "Virtual Client|Virtual Clients",
+	"poCase": "PO case|PO cases"
 }

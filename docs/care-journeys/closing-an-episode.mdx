@@ -14,7 +14,7 @@ import Screen from '@site/src/components/Screen';
 Ending a <Term path="serviceEpisode" /> — whether service was completed successfully or ended for another reason — starts from the **Record actions** button on the <Term path="serviceEpisode" />'s Overview tab: choose **Exit <Term path="serviceEpisode" />…**.
 
 <Callout color="teal" title="You may be requesting rather than closing">
-Usually only supervisors and managers can close directly. If you cannot, exiting submits a request for a manager to approve instead of closing the <Term path="serviceEpisode" /> immediately, the dialog is titled **Request <Term path="serviceEpisode" /> exit**, and you'll also answer **Who should approve?** by picking a manager. The fields below are the same either way. If you can close directly, the dialog first asks you to choose **Complete now** or **Send for approval**. **Send for approval** passes it to another manager. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
+Only managers can close directly. If you cannot, exiting submits a request for a manager to approve instead of closing the <Term path="serviceEpisode" /> immediately, the dialog is titled **Request <Term path="serviceEpisode" /> exit**, and you'll also answer **Who should approve?** by picking a manager. The fields below are the same either way. If you can close directly, the dialog first asks you to choose **Complete now** or **Send for approval**. **Send for approval** passes it to another manager. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
 </Callout>
 
 <Callout color="amber" title="This cannot be undone">
@@ -52,7 +52,7 @@ The dialog has two columns. The numbered questions are on the left. On the right
 | The date box beside the reason | Yes | Cannot be after today |
 | A box that reads **Say what the reason is** | Only if reason is "Other" | Free text |
 | **Summarise the <Term path="serviceEpisode" />** | Yes | Free text. You can't send until you've written at least 10 characters. A line under the box says how many more you need. Replaces the old Exit Summary Document upload. |
-| **Return options discussed**, under **Which apply?** | No | A button that shows a tick when it is on. Recorded with the closure. |
+| **Return options discussed**, under **Which apply?** | No | A button that shows a tick when it is on. |
 | **Follow-up required**, under **Which apply?** | No | A button that shows a tick when it is on. If it is on, a **Follow-up date** is required (up to six months out). |
 
 If you press the button before everything required is filled in, a message appears under each question that is missing an answer.

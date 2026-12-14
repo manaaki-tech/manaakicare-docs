@@ -142,7 +142,7 @@ The bottom of the table always shows:
 | Element | Description |
 |---------|-------------|
 | **Showing X–Y of Z** | Which records are currently displayed |
-| **Rows** | How many rows per page: 10, 20 or 50. The table starts at 10 |
+| **Rows** | How many rows per page: 10, 20, 30 or 50. The table starts at 10 |
 | **Page X of Y** | Current page and total pages |
 | **< >** arrows | Navigate between pages |
 
@@ -156,8 +156,8 @@ When you have no <Term path="serviceEpisode" plural />, the table shrinks to its
 
 <Screen
   src="/img/dashboards/case-worker/activities-needing-follow-up.png"
-  alt="The Activities Needing Follow-up table with Reference, Client, Service, Follow-up Date and Priority columns, and a tick button and three-dot menu on each row"
-  caption="Overdue follow-ups are marked in red, and ones due today in amber."
+  alt="The Activities Needing Follow-up table with Client, Service, Title, Follow-up Date and Priority columns, and a tick button and three-dot menu on each row"
+  caption="Overdue follow-ups are marked in red, ones due today in amber, and later ones in green."
 />
 
 This section shows your <Term path="activity" plural /> that have a pending follow-up date. It helps you stay on top of upcoming and overdue follow-ups.
@@ -166,9 +166,9 @@ This section shows your <Term path="activity" plural /> that have a pending foll
 
 | Column | Description |
 |--------|-------------|
-| **Reference** | The <Term path="referral" /> reference number (e.g., REF-2026-DEFAULT-00015) |
 | **Client** | Client name |
 | **Service** | The service name |
+| **Title** | The title of the follow-up |
 | **Follow-up Date** | The follow-up date, shown as a coloured badge (see below) |
 | **Priority** | Priority badge for the follow-up |
 | (no heading) | A tick button and a three-dot menu |
@@ -205,7 +205,7 @@ Each row has two buttons on the right, and the row itself can be selected.
 
 | Control | What it does |
 |---------|--------------|
-| Selecting the row | Opens the <Term path="activity" /> on the **Activities** tab of its <Term path="serviceEpisode" /> |
+| Selecting the row | Opens the same resolve panel as the tick button, under the row. Select the row again to close it |
 | Tick button (hover text **Resolve follow-up**) | Opens a panel under the row where you record what happened. Buttons: **Completed**, **Didn't happen**, **Cancel** and **Save & resolve**. The panel says closing a follow-up can't be undone |
 | Three-dot button (hover text **More options**) | Opens a menu with **Log activity** and **No longer needed** |
 | **Log activity** | Takes you to the **Activities** tab of the <Term path="serviceEpisode" /> to log the follow-up in full |
@@ -269,8 +269,9 @@ The dashboard has no refresh button. Reload the page in your browser to bring in
 ### Navigating to an <Term path="activity" /> {#navigating-to-an-activity}
 
 1. Find the <Term path="activity" /> in the **<Term path="activity" plural /> Needing Follow-up** table
-2. Click anywhere on its row, away from the buttons on the right
-3. You will be taken to the <Term path="activity" /> within its <Term path="serviceEpisode" />
+2. Click the three-dot button on the right of its row
+3. Click **Log activity**
+4. You will be taken to the **Activities** tab of its <Term path="serviceEpisode" />
 
 ---
 
