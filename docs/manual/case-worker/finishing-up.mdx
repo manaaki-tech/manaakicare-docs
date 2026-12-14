@@ -29,11 +29,8 @@ instead.
 Close only when the work has genuinely ended.
 
 <Callout color="teal" title="Check who does this in your team">
-Whether you can close the work yourself, or only ask a manager to, depends on
-your position on that particular service. Usually only supervisors and
-managers close directly and everyone else requests approval. This can differ
-between services, so you may find you can close on one service and have
-to ask on another.
+As a <Term path="caseWorker" lower />, you ask a manager to close the work. Only
+managers can close it straight away.
 
 Beyond that, many organisations expect the work to be taken to a supervisor
 first as a matter of practice, whatever the system allows. Ask what is expected
@@ -45,7 +42,11 @@ where you work before closing something for the first time.
 Open the person. On the Overview tab, choose **Record actions**, at the top
 right of the page.
 
-{/* SCREENSHOT: the Record actions menu open on a care journey's Overview tab, showing "Put on hold" and "Exit care journey…". Replaces journey/04-actions-menu.png, which shows the old Actions button on the care journey card. */}
+<Screen
+  src="/img/manual/journey/05-record-actions-menu.png"
+  alt="A care journey's Overview tab with the Record actions menu open, showing Put on hold and Exit Care Journey…"
+  caption="Record actions is at the top right of the Overview tab."
+/>
 
 The menu has two choices, and they are not alike. Putting the work on hold is
 easy to undo. Ending it is not.
@@ -55,16 +56,21 @@ Choose **Exit <Term path="serviceEpisode" />…**. It is the one that is not
 
 ## The closure form
 
-<Callout color="teal" title="You may be asking, not closing">
-On some services, ending the work sends a request to a manager instead of
-closing it straight away. If that applies to you, this form is headed **Request
-<Term path="serviceEpisode" lower /> exit**, it asks **Who should approve?**, and the
-button reads **Request approval**. Everything else on this page still
-applies. If you can close directly, the first question is **Complete now, or
-ask for approval?** and you choose **Complete now** or **Send for approval**. See [Manager approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
+<Callout color="teal" title="You are asking, not closing">
+The form is headed **Request <Term path="serviceEpisode" lower /> exit**. It asks
+**Who should approve?**, and the button reads **Request approval**. The
+<Term path="serviceEpisode" lower /> shows **Awaiting Exit Review** until a manager decides.
+
+Managers see a different version, headed **Exit <Term path="serviceEpisode" lower />**.
+Its first question is **Complete now, or ask for approval?**. See [Manager
+approval for <Term path="serviceEpisode" /> exits](/releases/2026-09-12-exit-approval).
 </Callout>
 
-{/* SCREENSHOT: the "Exit care journey" dialog in its two-column layout. Left: the numbered questions (why and when, summary, which apply). Right: "Before this care journey can close", "Close without these", "What happens next" and the buttons. Replaces closure/01-close-the-journey.png, which shows the old single-column dialog. */}
+<Screen
+  src="/img/manual/journey/06-request-exit-dialog.png"
+  alt="The Request care journey exit dialog. On the left are numbered questions: Why and when is the care journey ending?, Summarise the care journey, Which apply? and Who should approve?. On the right are Before this care journey can close, What happens next and the Request approval button."
+  caption="The questions are on the left. What still needs doing, and what happens next, are on the right."
+/>
 
 The form has two columns. The questions are on the left. On the right are the
 list of things to finish first, a **What happens next** list, and the buttons.
@@ -169,12 +175,12 @@ just cannot change it.
 
 ## If it does not look like this
 
-- **There is no exit option** — look at **Record actions**.
+- **There is no exit option** — look for the **Record actions** button.
   - If the **Record actions** button is missing, the <Term path="serviceEpisode" />
     is not active or on hold. For example, it has been closed or has not started yet.
-  - If **Record actions** is there but has no **Exit** item, you have an exit request
-    waiting on a manager. Check the status on the <Term path="serviceEpisode" /> card:
-    **Awaiting Exit Review** means it's with your approver.
+  - It is also hidden while an exit request waits on a manager. Check the status
+    on the <Term path="serviceEpisode" /> card: **Awaiting Exit Review** means
+    it's with your approver.
 - **It will not accept an end date before the start date** — that is
   deliberate. The start date can't be changed in the app, so if it is wrong,
   tell your supervisor.

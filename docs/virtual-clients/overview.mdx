@@ -120,7 +120,7 @@ change the virtual client.
 | Status | Notes |
 |--------|-------|
 | **Open** | Not yet consented. A rejected <Term path="referral" /> also puts the virtual client back here. |
-| **Closure requested** | Shown as a status. The source does not say exactly when the virtual client itself shows this. See [Known limits](#known-limits). |
+| **Closure requested** | Shown when every open PO case for the person has a closure request waiting for review. If any open PO case has no request, the status stays **Open**. |
 | **In care journey** | Consented, and the <Term path="serviceEpisode" /> is running. |
 | **Closed** | A never-consented virtual client closes when its last open PO case closes. A consented one closes when the care journey ends. |
 
@@ -177,7 +177,7 @@ Also at consent:
 
 - The virtual client is marked **Consented**, and a **Consented at** date is set.
 - Any closure request still waiting for that person is closed automatically.
-- Date of birth and gender can no longer be edited on the virtual client. Update the person's own record instead.
+- Date of birth, gender and address can no longer be edited on the virtual client. Update the person's own record instead.
 - After consent, new notes for that person are saved on the care journey, not on the PO case.
 
 If the virtual client still shows **Pre-consent** after the referral was accepted,
@@ -206,12 +206,10 @@ marked \*, so your screen may differ. If it does, ask your administrator.
 | Approve or reject a closure | No\* | Managers only\* |
 
 Closing directly and approving closures go together: whoever can do one can do
-the other. A change can take up to 24 hours to apply.
+the other.
 
-**Gaps.** This page does not yet say who can assign or remove case workers,
-who can edit a PO case's details, or who can edit a person's Police number.
-Check these on your own screen. New Entry access for virtual clients is also
-unverified for case workers.
+In most services, every position can assign and remove case workers on a virtual
+client, and can edit a PO case's details. Your service may differ.
 
 ## Which services use virtual clients
 

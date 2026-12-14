@@ -290,6 +290,12 @@ table td, table th {
   font-weight: 500;
 }
 
+/* Sidebar links: category links clip overflow, and at the default 1.25 line
+   height the tails of g, y, p are cut off with some system fonts (Segoe UI). */
+.menu__link {
+  line-height: 1.4;
+}
+
 /* Breadcrumbs - enhanced hover states */
 .breadcrumbs__link {
   font-size: 0.875rem;
